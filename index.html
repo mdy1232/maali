@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مَالي — إدارة المصاريف والخطط المالية</title>
+  <meta name="theme-color" content="#059669" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مَالي" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -1099,6 +1107,7 @@
         synced: { dot: 'bg-emerald-500', text: 'متزامن سحابياً', cls: 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300' },
         syncing: { dot: 'bg-amber-500 animate-pulse', text: 'جاري الحفظ...', cls: 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300' },
         connecting: { dot: 'bg-blue-500 animate-pulse', text: 'جاري الاتصال...', cls: 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300' },
+        offline: { dot: 'bg-amber-500', text: 'أوفلاين — محفوظ محلياً', cls: 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300' },
         error: { dot: 'bg-rose-500', text: 'خطأ في المزامنة', cls: 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300' },
         local: { dot: 'bg-slate-400', text: 'محلي فقط', cls: 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400' },
       };
@@ -1234,6 +1243,11 @@
         }
         fbAuth = firebase.auth();
         fbDb = firebase.firestore();
+        if (typeof fbDb.enablePersistence === 'function') {
+          fbDb.enablePersistence({ synchronizeTabs: true }).catch(err => {
+            console.warn('Firestore offline persistence unavailable:', err && err.code);
+          });
+        }
 
         fbAuth.onAuthStateChanged(user => {
           currentUser = user;
@@ -2393,6 +2407,26 @@
     switchTab('dashboard');
     updateSyncUI();
     initFirebase();
+
+    window.addEventListener('offline', () => {
+      syncStatus = 'offline';
+      updateSyncUI();
+      showToast('أنت الآن بدون إنترنت — كل تعديلاتك محفوظة وستتزامن تلقائياً عند عودة الاتصال', 'info');
+    });
+    window.addEventListener('online', () => {
+      if (currentUser && fbDb) {
+        pushStateToCloud(false);
+        showToast('عاد الاتصال بالإنترنت — جاري مزامنة بياناتك');
+      }
+    });
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.warn('ServiceWorker registration skipped:', err);
+        });
+      });
+    }
     if (state.pin) {
       showPinLock();
     }
