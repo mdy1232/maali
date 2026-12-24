@@ -164,6 +164,18 @@
           <i data-lucide="pie-chart" class="w-5 h-5"></i>
           <span>الميزانية الشهرية</span>
         </button>
+        <button data-tab="accounts" type="button" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
+          <i data-lucide="credit-card" class="w-5 h-5"></i>
+          <span>الحسابات والمحافظ</span>
+        </button>
+        <button data-tab="debts" type="button" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
+          <i data-lucide="hand-coins" class="w-5 h-5"></i>
+          <span>الديون والأقساط</span>
+        </button>
+        <button data-tab="calendar" type="button" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
+          <i data-lucide="calendar-days" class="w-5 h-5"></i>
+          <span>التقويم المالي</span>
+        </button>
         <button data-tab="plans" type="button" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
           <i data-lucide="target" class="w-5 h-5"></i>
           <span>الأهداف والالتزامات</span>
@@ -300,6 +312,53 @@
               <div id="kpiMonthSavings" class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">0</div>
               <p id="kpiSavingsRate" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">نسبة الادخار: 0%</p>
             </div>
+          </div>
+
+          <!-- Grouped Auto-Summary & Debts Mini Card -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs sm:text-sm font-bold flex items-center gap-2">
+                  <i data-lucide="layers" class="w-4 h-4 text-brand-600"></i>
+                  ملخص تجميع كل المصاريف والالتزامات
+                </h3>
+                <button data-goto="calendar" type="button" class="text-[11px] font-semibold text-brand-600 dark:text-brand-400 hover:underline">عرض التقويم</button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center">
+                <div class="rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/50 p-3">
+                  <div class="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">إجمالي المصاريف + الالتزامات</div>
+                  <div id="sumAllCommitments" class="text-sm sm:text-base font-extrabold text-rose-700 dark:text-rose-300 mt-1 tabular-nums">0</div>
+                </div>
+                <div class="rounded-2xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/50 p-3">
+                  <div class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold">التزامات ومواعيد غير مدفوعة</div>
+                  <div id="sumUpcomingBills" class="text-sm sm:text-base font-extrabold text-amber-700 dark:text-amber-300 mt-1 tabular-nums">0</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/50 p-3">
+                  <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">دخل قادم في التقويم</div>
+                  <div id="sumUpcomingIncome" class="text-sm sm:text-base font-extrabold text-emerald-700 dark:text-emerald-300 mt-1 tabular-nums">0</div>
+                </div>
+              </div>
+            </div>
+
+            <button data-goto="debts" type="button" class="text-right glass-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-brand-400 rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-2 transition">
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs sm:text-sm font-bold flex items-center gap-2">
+                  <i data-lucide="hand-coins" class="w-4 h-4 text-rose-500"></i>
+                  إجمالي الديون
+                </span>
+                <span class="text-[11px] font-semibold text-brand-600 dark:text-brand-400">التفاصيل ←</span>
+              </div>
+              <div class="space-y-1.5 w-full">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-500 dark:text-slate-400">عليّا (مستحق الدفع):</span>
+                  <span id="kpiDebtOwe" class="font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">0</span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-500 dark:text-slate-400">ليا (عند الآخرين):</span>
+                  <span id="kpiDebtOwed" class="font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">0</span>
+                </div>
+              </div>
+            </button>
           </div>
 
           <!-- Budget Alert Strip -->
@@ -571,6 +630,107 @@
           </div>
         </section>
 
+        <!-- VIEW: ACCOUNTS & WALLETS -->
+        <section id="view-accounts" class="tab-view hidden space-y-5">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-base">الحسابات والمحافظ والبنوك</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">إجمالي الأرصدة في كل حساباتك ومحافظك مجتمعة</p>
+              <div id="accountsTotalBalance" class="text-2xl font-extrabold text-brand-600 dark:text-brand-400 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="openTransferBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+                <i data-lucide="arrow-left-right" class="w-4 h-4"></i> تحويل بين الحسابات
+              </button>
+              <button id="addAccountBtn" type="button" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                <i data-lucide="plus" class="w-4 h-4"></i> إضافة حساب / محفظة
+              </button>
+            </div>
+          </div>
+
+          <div id="accountsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <h4 class="font-bold text-sm">سجل التحويلات الداخلية بين الحسابات</h4>
+              <span class="text-[11px] text-slate-400">لا يُحسب كدخل أو مصروف</span>
+            </div>
+            <div id="transfersList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: DEBTS -->
+        <section id="view-debts" class="tab-view hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-900/60 rounded-3xl p-5">
+              <div class="text-xs font-semibold text-rose-600 dark:text-rose-400">إجمالي الديون عليّا (المتبقي)</div>
+              <div id="debtPageTotalOwe" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-900/60 rounded-3xl p-5">
+              <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">إجمالي الديون ليا (المتبقي)</div>
+              <div id="debtPageTotalOwed" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 flex flex-col justify-between gap-3">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">صافي الموقف (ليا − عليّا)</div>
+              <div id="debtPageNet" class="text-2xl font-extrabold tabular-nums">0</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex gap-2">
+              <button data-debt-filter="all" type="button" class="debt-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-brand-600 text-white">الكل</button>
+              <button data-debt-filter="owe" type="button" class="debt-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">عليّا</button>
+              <button data-debt-filter="owed" type="button" class="debt-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">ليا</button>
+            </div>
+            <button id="addDebtBtn" type="button" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i> إضافة دين / قسط
+            </button>
+          </div>
+
+          <div id="debtsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- VIEW: CALENDAR -->
+        <section id="view-calendar" class="tab-view hidden space-y-5">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button id="calPrevBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                <h3 id="calMonthLabel" class="text-base sm:text-lg font-extrabold min-w-[140px] text-center"></h3>
+                <button id="calNextBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                <button id="calTodayBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">اليوم</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="addScheduledBtn" type="button" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                  <i data-lucide="plus" class="w-4 h-4"></i> موعد مالي جديد
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              <div>السبت</div><div>الأحد</div><div>الإثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div>
+            </div>
+            <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+            <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 dark:text-slate-400 pt-1">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> دخل مجدول</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> دفع / مصروف مجدول</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> فاتورة / دين مستحق</span>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h4 id="calSelectedDayTitle" class="font-bold text-sm sm:text-base">مواعيد اليوم المختار</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">المواعيد المفعّل فيها "تنفيذ تلقائي" بتتخصم أو تضاف للدخل أوتوماتيك في يومها</p>
+              </div>
+              <button id="calAddForSelectedBtn" type="button" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 text-xs font-bold">+ إضافة لهذا اليوم</button>
+            </div>
+            <div id="calSelectedDayList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+          </div>
+        </section>
+
         <!-- VIEW 6: SETTINGS & BACKUP -->
         <section id="view-settings" class="tab-view hidden space-y-5">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -714,6 +874,15 @@
     <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" data-close="mobileMoreModal"></div>
     <div class="absolute bottom-0 inset-x-0 bg-white dark:bg-slate-900 rounded-t-3xl p-5 pb-safe space-y-2 border-t border-slate-200 dark:border-slate-800">
       <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mb-3"></div>
+      <button data-tab="accounts" type="button" class="more-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm">
+        <i data-lucide="credit-card" class="w-5 h-5 text-emerald-500"></i> الحسابات والمحافظ والبنوك
+      </button>
+      <button data-tab="debts" type="button" class="more-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm">
+        <i data-lucide="hand-coins" class="w-5 h-5 text-rose-500"></i> الديون والأقساط
+      </button>
+      <button data-tab="calendar" type="button" class="more-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm">
+        <i data-lucide="calendar-days" class="w-5 h-5 text-blue-500"></i> التقويم المالي والمواعيد
+      </button>
       <button data-tab="calculator" type="button" class="more-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm">
         <i data-lucide="calculator" class="w-5 h-5 text-purple-500"></i> حاسبة التخطيط المالي
       </button>
@@ -773,8 +942,43 @@
         </div>
 
         <div>
+          <label for="txAccountInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">الحساب / المحفظة</label>
+          <select id="txAccountInput"
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </select>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 p-3.5 space-y-3">
+          <div>
+            <label for="txRecurrenceInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1.5">
+              <i data-lucide="repeat" class="w-3.5 h-3.5 text-brand-600"></i> تكرار المعاملة تلقائياً
+            </label>
+            <select id="txRecurrenceInput"
+              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="none">لا يتكرر (مرة واحدة)</option>
+              <option value="daily">يومياً</option>
+              <option value="weekly">أسبوعياً</option>
+              <option value="monthly">شهرياً</option>
+              <option value="yearly">سنوياً</option>
+            </select>
+          </div>
+          <div id="txRecurrenceOptions" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="txEndDateInput" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">تاريخ الانتهاء (اختياري)</label>
+              <input id="txEndDateInput" type="date"
+                class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-num focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label for="txMaxCountInput" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">أو عدد المرات الأقصى (مثال: 12 قسط)</label>
+              <input id="txMaxCountInput" type="number" min="1" step="1" placeholder="مثال: 12"
+                class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-num focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+          </div>
+        </div>
+
+        <div>
           <label for="txNoteInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">الوصف / ملاحظة</label>
-          <input id="txNoteInput" type="text" placeholder="مثال: سوبر ماركت، راتب، مواصلات..."
+          <input id="txNoteInput" type="text" placeholder="مثال: سوبر ماركت، راتب، قسط..."
             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
 
@@ -897,6 +1101,191 @@
     </div>
   </div>
 
+  <!-- MODAL: Add / Edit Account -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" data-close="accountModal"></div>
+    <div class="relative w-full sm:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="accountModalTitle" class="text-lg font-bold">إضافة حساب / محفظة</h3>
+        <button type="button" data-close="accountModal" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="accountForm" class="space-y-4">
+        <input type="hidden" id="accountIdInput" />
+        <div>
+          <label for="accountProviderInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">النوع / البنك / المحفظة</label>
+          <select id="accountProviderInput" required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </select>
+        </div>
+        <div>
+          <label for="accountNameInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">اسم الحساب (مثال: فودافون كاش الشخصي)</label>
+          <input id="accountNameInput" type="text" required placeholder="اكتب اسماً واضحاً للحساب..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div>
+          <label for="accountBalanceInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">الرصيد الافتتاحي الحالي</label>
+          <input id="accountBalanceInput" type="number" step="0.01" value="0" required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-lg font-bold font-num focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition">حفظ الحساب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Transfer Between Accounts -->
+  <div id="transferModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" data-close="transferModal"></div>
+    <div class="relative w-full sm:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold">تحويل بين الحسابات</h3>
+        <button type="button" data-close="transferModal" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="transferForm" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="transferFromInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">من حساب</label>
+            <select id="transferFromInput" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select>
+          </div>
+          <div>
+            <label for="transferToInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">إلى حساب</label>
+            <select id="transferToInput" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="transferAmountInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">المبلغ</label>
+            <input id="transferAmountInput" type="number" min="0.01" step="0.01" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-num font-bold" />
+          </div>
+          <div>
+            <label for="transferDateInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">التاريخ</label>
+            <input id="transferDateInput" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-num" />
+          </div>
+        </div>
+        <div>
+          <label for="transferNoteInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">ملاحظة</label>
+          <input id="transferNoteInput" type="text" placeholder="مثال: سحب من ATM، شحن محفظة..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition">تنفيذ التحويل</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Debt -->
+  <div id="debtModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" data-close="debtModal"></div>
+    <div class="relative w-full sm:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="debtModalTitle" class="text-lg font-bold">إضافة دين / قسط</h3>
+        <button type="button" data-close="debtModal" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="debtForm" class="space-y-4">
+        <input type="hidden" id="debtIdInput" />
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl">
+          <button type="button" data-debt-type="owe" class="debt-type-btn py-2.5 rounded-xl text-sm font-bold transition">دين عليّا (هدفع)</button>
+          <button type="button" data-debt-type="owed" class="debt-type-btn py-2.5 rounded-xl text-sm font-bold transition">دين ليا (هقبض)</button>
+        </div>
+        <div>
+          <label for="debtPersonInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">اسم الشخص / الجهة</label>
+          <input id="debtPersonInput" type="text" required placeholder="مثال: أحمد، قسط موبايل، جمعية..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="debtTotalInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">إجمالي المبلغ</label>
+            <input id="debtTotalInput" type="number" min="1" step="0.01" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-num font-bold" />
+          </div>
+          <div>
+            <label for="debtPaidInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">المدفوع / المستلم</label>
+            <input id="debtPaidInput" type="number" min="0" step="0.01" value="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-num" />
+          </div>
+        </div>
+        <div>
+          <label for="debtDueInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">موعد الاستحقاق (اختياري)</label>
+          <input id="debtDueInput" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-num" />
+        </div>
+        <div>
+          <label for="debtNoteInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">ملاحظة</label>
+          <input id="debtNoteInput" type="text" placeholder="تفاصيل إضافية..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition">حفظ الدين</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Record Debt Payment -->
+  <div id="debtPayModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" data-close="debtPayModal"></div>
+    <div class="relative w-full sm:max-w-sm bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold">تسجيل دفعة سداد</h3>
+        <button type="button" data-close="debtPayModal" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="debtPayLabel" class="text-xs text-slate-500 mb-3"></p>
+      <form id="debtPayForm" class="space-y-3.5">
+        <input type="hidden" id="debtPayId" />
+        <input id="debtPayAmountInput" type="number" min="0.01" step="0.01" required placeholder="مبلغ الدفعة"
+          class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-lg font-bold font-num" />
+        <select id="debtPayAccountInput" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select>
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
+          <input id="debtPayLogTx" type="checkbox" checked class="accent-brand-600 w-4 h-4" />
+          تسجيل الدفعة تلقائياً في سجل المعاملات والرصيد
+        </label>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition">تأكيد الدفعة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Scheduled Calendar Item -->
+  <div id="scheduledModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" data-close="scheduledModal"></div>
+    <div class="relative w-full sm:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold">موعد مالي جديد في التقويم</h3>
+        <button type="button" data-close="scheduledModal" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="scheduledForm" class="space-y-4">
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl">
+          <button type="button" data-sched-type="expense" class="sched-type-btn py-2.5 rounded-xl text-sm font-bold transition">موعد دفع / خصم</button>
+          <button type="button" data-sched-type="income" class="sched-type-btn py-2.5 rounded-xl text-sm font-bold transition">موعد قبض / دخل</button>
+        </div>
+        <div>
+          <label for="schedTitleInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">العنوان</label>
+          <input id="schedTitleInput" type="text" required placeholder="مثال: قبض مشروع، فاتورة كهرباء، قسط..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="schedAmountInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">المبلغ</label>
+            <input id="schedAmountInput" type="number" min="0.01" step="0.01" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-num font-bold" />
+          </div>
+          <div>
+            <label for="schedDateInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">التاريخ المحدد</label>
+            <input id="schedDateInput" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-num" />
+          </div>
+        </div>
+        <div>
+          <label for="schedAccountInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">الحساب / المحفظة</label>
+          <select id="schedAccountInput" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select>
+        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
+          <input id="schedAutoInput" type="checkbox" checked class="accent-brand-600 w-4 h-4" />
+          تنفيذ تلقائي (يُخصم أو يُضاف للرصيد تلقائياً عند حلول التاريخ)
+        </label>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition">إضافة للتقويم</button>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: Generic Confirm -->
   <div id="confirmModal" class="fixed inset-0 z-[80] hidden flex items-center justify-center p-4">
     <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" data-close="confirmModal"></div>
@@ -955,10 +1344,38 @@
     const ALL_CATEGORIES = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES];
     const CAT_MAP = Object.fromEntries(ALL_CATEGORIES.map(c => [c.key, c]));
 
+    const ACCOUNT_PROVIDERS = [
+      { key: 'cash', label: 'كاش (نقدي)', short: 'كاش', color: '#10b981', icon: 'banknote' },
+      { key: 'vodafone_cash', label: 'فودافون كاش', short: 'VF', color: '#e60000', icon: 'smartphone' },
+      { key: 'orange_cash', label: 'أورنج كاش', short: 'OR', color: '#ff7900', icon: 'smartphone' },
+      { key: 'etisalat_cash', label: 'اتصالات كاش (e&)', short: 'e&', color: '#5cb800', icon: 'smartphone' },
+      { key: 'we_pay', label: 'وي باي (WE Pay)', short: 'WE', color: '#7e22ce', icon: 'smartphone' },
+      { key: 'instapay', label: 'إنستاباي (InstaPay)', short: 'IP', color: '#6d28d9', icon: 'zap' },
+      { key: 'nbe', label: 'البنك الأهلي المصري', short: 'الأهلي', color: '#006847', icon: 'landmark' },
+      { key: 'banque_misr', label: 'بنك مصر', short: 'مصر', color: '#9e1b32', icon: 'landmark' },
+      { key: 'cib', label: 'البنك التجاري الدولي (CIB)', short: 'CIB', color: '#005696', icon: 'landmark' },
+      { key: 'qnb', label: 'بنك QNB', short: 'QNB', color: '#7b1e3b', icon: 'landmark' },
+      { key: 'banque_du_caire', label: 'بنك القاهرة', short: 'القاهرة', color: '#f58220', icon: 'landmark' },
+      { key: 'alexbank', label: 'بنك الإسكندرية', short: 'ALEX', color: '#d91e36', icon: 'landmark' },
+      { key: 'bank_other', label: 'حساب بنكي آخر', short: 'بنك', color: '#334155', icon: 'landmark' },
+    ];
+    const PROVIDER_MAP = Object.fromEntries(ACCOUNT_PROVIDERS.map(p => [p.key, p]));
+
+    const RECURRENCE_LABELS = {
+      none: 'مرة واحدة',
+      daily: 'يومياً',
+      weekly: 'أسبوعياً',
+      monthly: 'شهرياً',
+      yearly: 'سنوياً',
+    };
+
     const PAGE_TITLES = {
       dashboard: 'الرئيسية',
       transactions: 'المصاريف والمدخلات',
       budgets: 'الميزانية الشهرية',
+      accounts: 'الحسابات والمحافظ',
+      debts: 'الديون والأقساط',
+      calendar: 'التقويم المالي',
       plans: 'الأهداف والالتزامات',
       calculator: 'حاسبة التخطيط المالي',
       settings: 'الإعدادات والنسخ الاحتياطي',
@@ -1035,6 +1452,20 @@
           { id: 'b3', name: 'باقة الموبايل', amount: 180, dueDay: 15, lastPaidMonth: m1 },
           { id: 'b4', name: 'اشتراك الجيم', amount: 500, dueDay: 25, lastPaidMonth: m1 },
         ],
+        accounts: [
+          { id: 'acc_cash', name: 'كاش (المحفظة)', provider: 'cash', initialBalance: 3500 },
+          { id: 'acc_vf', name: 'فودافون كاش', provider: 'vodafone_cash', initialBalance: 2200 },
+          { id: 'acc_nbe', name: 'حساب البنك الأهلي', provider: 'nbe', initialBalance: 12000 },
+        ],
+        transfers: [],
+        debts: [
+          { id: 'd1', type: 'owe', person: 'قسط موبايل', total: 12000, paid: 4000, dueDate: `${getOffsetMonthStr(2)}-15`, note: 'باقي أقساط شهرية' },
+          { id: 'd2', type: 'owed', person: 'أحمد (سلفة)', total: 1500, paid: 0, dueDate: `${getOffsetMonthStr(1)}-05`, note: '' },
+        ],
+        scheduled: [
+          { id: 's1', type: 'income', title: 'دفعة عمل حر متوقعة', amount: 3000, date: `${m0}-28`, accountId: 'acc_vf', autoExecute: true, executed: false },
+          { id: 's2', type: 'expense', title: 'سداد فاتورة كهرباء', amount: 450, date: `${m0}-27`, accountId: 'acc_cash', autoExecute: true, executed: false },
+        ],
       };
     }
 
@@ -1058,6 +1489,12 @@
         },
         goals: [],
         bills: [],
+        accounts: [
+          { id: 'acc_cash', name: 'كاش (المحفظة)', provider: 'cash', initialBalance: 0 },
+        ],
+        transfers: [],
+        debts: [],
+        scheduled: [],
       };
     }
 
@@ -1068,6 +1505,133 @@
     let cashflowChartInstance = null;
     let categoryChartInstance = null;
     let confirmCallback = null;
+    let currentDebtType = 'owe';
+    let debtFilter = 'all';
+    let currentSchedType = 'expense';
+    let calViewYear = new Date().getFullYear();
+    let calViewMonth = new Date().getMonth();
+    let calSelectedDate = new Date().toISOString().slice(0, 10);
+
+    function ensureStateShape() {
+      if (!Array.isArray(state.accounts) || state.accounts.length === 0) {
+        state.accounts = [{ id: 'acc_cash', name: 'كاش (المحفظة)', provider: 'cash', initialBalance: 0 }];
+      }
+      if (!Array.isArray(state.transfers)) state.transfers = [];
+      if (!Array.isArray(state.debts)) state.debts = [];
+      if (!Array.isArray(state.scheduled)) state.scheduled = [];
+      if (!Array.isArray(state.goals)) state.goals = [];
+      if (!Array.isArray(state.bills)) state.bills = [];
+      if (!Array.isArray(state.transactions)) state.transactions = [];
+      if (!state.budgets || typeof state.budgets !== 'object') state.budgets = {};
+    }
+
+    function getAccountBalance(accId) {
+      const acc = state.accounts.find(a => a.id === accId);
+      if (!acc) return 0;
+      let bal = Number(acc.initialBalance || 0);
+      state.transactions.forEach(t => {
+        if (t.accountId === accId) {
+          bal += t.type === 'income' ? Number(t.amount || 0) : -Number(t.amount || 0);
+        }
+      });
+      state.transfers.forEach(tr => {
+        if (tr.fromId === accId) bal -= Number(tr.amount || 0);
+        if (tr.toId === accId) bal += Number(tr.amount || 0);
+      });
+      return bal;
+    }
+
+    function populateAccountSelect(selectId, selectedId = '') {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      sel.innerHTML = state.accounts.map(a => {
+        const p = PROVIDER_MAP[a.provider] || PROVIDER_MAP.bank_other;
+        return `<option value="${a.id}">${escapeHtml(a.name)} (${escapeHtml(p.label)})</option>`;
+      }).join('');
+      if (selectedId && state.accounts.some(a => a.id === selectedId)) {
+        sel.value = selectedId;
+      }
+    }
+
+    function advanceDate(dateStr, freq) {
+      const d = new Date(`${dateStr}T00:00:00`);
+      if (isNaN(d.getTime())) return null;
+      if (freq === 'daily') d.setDate(d.getDate() + 1);
+      else if (freq === 'weekly') d.setDate(d.getDate() + 7);
+      else if (freq === 'monthly') d.setMonth(d.getMonth() + 1);
+      else if (freq === 'yearly') d.setFullYear(d.getFullYear() + 1);
+      else return null;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function processScheduledAndRecurring() {
+      ensureStateShape();
+      const today = new Date().toISOString().slice(0, 10);
+      let changed = false;
+
+      // 1. Auto-execute due scheduled calendar items
+      state.scheduled.forEach(item => {
+        if (!item.executed && item.autoExecute && item.date && item.date <= today) {
+          item.executed = true;
+          const acc = state.accounts.find(a => a.id === item.accountId) || state.accounts[0];
+          state.transactions.unshift({
+            id: uid('tx_sched'),
+            type: item.type,
+            amount: Number(item.amount || 0),
+            category: item.type === 'income' ? 'other_inc' : 'other_exp',
+            date: item.date,
+            method: acc ? acc.name : 'كاش',
+            accountId: acc ? acc.id : 'acc_cash',
+            note: `موعد تلقائي: ${item.title}`,
+            fromScheduledId: item.id,
+          });
+          changed = true;
+        }
+      });
+
+      // 2. Auto-generate due recurring transactions up to today respecting endDate & maxCount
+      const templates = state.transactions.filter(t => t.recurrence && t.recurrence !== 'none' && !t.parentTxId);
+      templates.forEach(tpl => {
+        let lastDate = tpl.lastGeneratedDate || tpl.date;
+        let count = Number(tpl.generatedCount || 1);
+        const maxCount = tpl.maxCount ? Number(tpl.maxCount) : Infinity;
+        const endDate = tpl.endDate || '';
+        let safety = 0;
+
+        while (safety < 60) {
+          safety++;
+          if (count >= maxCount) break;
+          const nextDate = advanceDate(lastDate, tpl.recurrence);
+          if (!nextDate || nextDate > today) break;
+          if (endDate && nextDate > endDate) break;
+
+          const exists = state.transactions.some(x => x.parentTxId === tpl.id && x.date === nextDate);
+          if (!exists) {
+            state.transactions.unshift({
+              id: uid('tx_rec'),
+              type: tpl.type,
+              amount: Number(tpl.amount || 0),
+              category: tpl.category,
+              date: nextDate,
+              method: tpl.method || 'كاش',
+              accountId: tpl.accountId || (state.accounts[0] && state.accounts[0].id) || 'acc_cash',
+              note: `${tpl.note || (CAT_MAP[tpl.category]?.label || '')} (متكرر)`.trim(),
+              parentTxId: tpl.id,
+            });
+          }
+          lastDate = nextDate;
+          count++;
+          tpl.lastGeneratedDate = lastDate;
+          tpl.generatedCount = count;
+          changed = true;
+        }
+      });
+
+      if (changed) {
+        saveState();
+      }
+      return changed;
+    }
 
     function loadState() {
       try {
@@ -1406,10 +1970,14 @@
       document.getElementById('lockNowBtn').classList.toggle('hidden', !state.pin);
       document.getElementById('currencySelect').value = state.currency;
 
+      ensureStateShape();
       renderPinSettings();
       renderDashboard();
       renderTransactionsView();
       renderBudgetsView();
+      renderAccountsView();
+      renderDebtsView();
+      renderCalendarView();
       renderPlansView();
       renderCalculators();
       refreshIcons();
@@ -1436,6 +2004,35 @@
       document.getElementById('kpiMonthSavings').textContent = fmtMoney(mSavings);
       document.getElementById('kpiMonthSavings').className = `text-2xl font-extrabold tabular-nums ${mSavings >= 0 ? 'text-slate-900 dark:text-white' : 'text-rose-600 dark:text-rose-400'}`;
       document.getElementById('kpiSavingsRate').textContent = `نسبة الادخار: ${savingsRate}%`;
+
+      // Grouped auto-summary: unpaid bills + pending scheduled expenses this month + debt totals
+      const curM = selectedMonth === 'all' ? getCurrentMonthStr() : selectedMonth;
+      const unpaidBillsSum = state.bills
+        .filter(b => b.lastPaidMonth !== curM)
+        .reduce((sum, b) => sum + Number(b.amount || 0), 0);
+      const pendingSchedExp = state.scheduled
+        .filter(sc => !sc.executed && sc.type === 'expense' && (selectedMonth === 'all' || (sc.date || '').startsWith(curM)))
+        .reduce((sum, sc) => sum + Number(sc.amount || 0), 0);
+      const pendingSchedInc = state.scheduled
+        .filter(sc => !sc.executed && sc.type === 'income' && (selectedMonth === 'all' || (sc.date || '').startsWith(curM)))
+        .reduce((sum, sc) => sum + Number(sc.amount || 0), 0);
+      const totalOwe = state.debts
+        .filter(d => d.type === 'owe')
+        .reduce((sum, d) => sum + Math.max(0, Number(d.total || 0) - Number(d.paid || 0)), 0);
+      const totalOwed = state.debts
+        .filter(d => d.type === 'owed')
+        .reduce((sum, d) => sum + Math.max(0, Number(d.total || 0) - Number(d.paid || 0)), 0);
+
+      const elAllC = document.getElementById('sumAllCommitments');
+      if (elAllC) elAllC.textContent = fmtMoney(mExpense + unpaidBillsSum + pendingSchedExp);
+      const elUpB = document.getElementById('sumUpcomingBills');
+      if (elUpB) elUpB.textContent = fmtMoney(unpaidBillsSum + pendingSchedExp);
+      const elUpI = document.getElementById('sumUpcomingIncome');
+      if (elUpI) elUpI.textContent = fmtMoney(pendingSchedInc);
+      const elDOwe = document.getElementById('kpiDebtOwe');
+      if (elDOwe) elDOwe.textContent = fmtMoney(totalOwe);
+      const elDOwed = document.getElementById('kpiDebtOwed');
+      if (elDOwed) elDOwed.textContent = fmtMoney(totalOwed);
 
       // Budget alerts
       const alertsBox = document.getElementById('dashboardAlerts');
@@ -1605,6 +2202,7 @@
                 <span>${escapeHtml(t.method || 'كاش')}</span>
                 <span>•</span>
                 <span class="font-num">${escapeHtml(t.date)}</span>
+                ${t.recurrence && t.recurrence !== 'none' ? `<span class="px-1.5 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 font-bold">متكرر ${RECURRENCE_LABELS[t.recurrence] || ''}${t.endDate ? ` حتى ${escapeHtml(t.endDate)}` : (t.maxCount ? ` (${t.generatedCount || 1}/${t.maxCount})` : '')}</span>` : ''}
               </div>
             </div>
           </div>
@@ -1717,6 +2315,271 @@
       const bar = document.getElementById('budgetTotalBar');
       bar.style.width = `${Math.min(100, overallPct)}%`;
       bar.className = `h-full rounded-full transition-all duration-300 ${overallPct >= 100 ? 'bg-rose-500' : overallPct >= 75 ? 'bg-amber-500' : 'bg-brand-500'}`;
+    }
+
+    function renderAccountsView() {
+      const grid = document.getElementById('accountsGrid');
+      if (!grid) return;
+      let totalAll = 0;
+      grid.innerHTML = state.accounts.map(acc => {
+        const prov = PROVIDER_MAP[acc.provider] || PROVIDER_MAP.bank_other;
+        const bal = getAccountBalance(acc.id);
+        totalAll += bal;
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl text-white font-extrabold text-xs flex flex-col items-center justify-center shrink-0 shadow-sm" style="background:${prov.color}">
+                  <i data-lucide="${prov.icon}" class="w-4 h-4 mb-0.5"></i>
+                  <span class="leading-none text-[10px]">${escapeHtml(prov.short)}</span>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-sm truncate">${escapeHtml(acc.name)}</h4>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(prov.label)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button data-edit-acc="${acc.id}" type="button" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 flex items-center justify-center"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                ${state.accounts.length > 1 ? `<button data-del-acc="${acc.id}" type="button" class="w-7 h-7 rounded-lg hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-400 flex items-center justify-center"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">الرصيد الحالي</div>
+              <div class="text-xl font-extrabold tabular-nums ${bal < 0 ? 'text-rose-600' : 'text-slate-900 dark:text-white'}">${fmtMoney(bal)}</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const totalEl = document.getElementById('accountsTotalBalance');
+      if (totalEl) totalEl.textContent = fmtMoney(totalAll);
+
+      const trList = document.getElementById('transfersList');
+      if (trList) {
+        if (state.transfers.length === 0) {
+          trList.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">مفيش تحويلات داخلية مسجلة</div>`;
+        } else {
+          trList.innerHTML = [...state.transfers].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(tr => {
+            const fromA = state.accounts.find(a => a.id === tr.fromId);
+            const toA = state.accounts.find(a => a.id === tr.toId);
+            return `
+              <div class="flex items-center justify-between gap-3 px-5 py-3.5 text-xs sm:text-sm">
+                <div class="min-w-0">
+                  <div class="font-bold truncate">${escapeHtml(fromA ? fromA.name : 'حساب محذوف')} ← ${escapeHtml(toA ? toA.name : 'حساب محذوف')}</div>
+                  <div class="text-[11px] text-slate-500">${escapeHtml(tr.note || 'تحويل داخلي')} • <span class="font-num">${escapeHtml(tr.date)}</span></div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">${fmtMoney(tr.amount)}</span>
+                  <button data-del-tr="${tr.id}" type="button" class="w-7 h-7 rounded-lg hover:bg-rose-100 text-rose-500 flex items-center justify-center"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+              </div>`;
+          }).join('');
+        }
+      }
+    }
+
+    function renderDebtsView() {
+      const grid = document.getElementById('debtsGrid');
+      if (!grid) return;
+
+      const oweSum = state.debts.filter(d => d.type === 'owe').reduce((s, d) => s + Math.max(0, Number(d.total || 0) - Number(d.paid || 0)), 0);
+      const owedSum = state.debts.filter(d => d.type === 'owed').reduce((s, d) => s + Math.max(0, Number(d.total || 0) - Number(d.paid || 0)), 0);
+      const net = owedSum - oweSum;
+
+      document.getElementById('debtPageTotalOwe').textContent = fmtMoney(oweSum);
+      document.getElementById('debtPageTotalOwed').textContent = fmtMoney(owedSum);
+      const netEl = document.getElementById('debtPageNet');
+      netEl.textContent = fmtMoney(net);
+      netEl.className = `text-2xl font-extrabold tabular-nums ${net >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+
+      document.querySelectorAll('.debt-filter-btn').forEach(btn => {
+        const active = btn.dataset.debtFilter === debtFilter;
+        btn.className = active
+          ? 'debt-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-brand-600 text-white'
+          : 'debt-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700';
+      });
+
+      const list = debtFilter === 'all' ? state.debts : state.debts.filter(d => d.type === debtFilter);
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-3xl py-12 text-center text-slate-400 text-sm">
+            مفيش ديون أو أقساط مسجلة في القسم ده
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(d => {
+        const total = Number(d.total || 0);
+        const paid = Number(d.paid || 0);
+        const rem = Math.max(0, total - paid);
+        const pct = total > 0 ? Math.min(100, Math.round((paid / total) * 100)) : 0;
+        const isOwe = d.type === 'owe';
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded-lg text-[10px] font-bold mb-1 ${isOwe ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400' : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400'}">
+                    ${isOwe ? 'دين عليّا' : 'دين ليا'}
+                  </span>
+                  <h4 class="font-bold text-base">${escapeHtml(d.person)}</h4>
+                  ${d.dueDate ? `<p class="text-[11px] text-slate-500 font-num">الاستحقاق: ${escapeHtml(d.dueDate)}</p>` : ''}
+                </div>
+                <div class="flex items-center gap-1">
+                  <button data-edit-debt="${d.id}" type="button" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 flex items-center justify-center"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                  <button data-del-debt="${d.id}" type="button" class="w-7 h-7 rounded-lg hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-400 flex items-center justify-center"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full ${isOwe ? 'bg-rose-500' : 'bg-emerald-500'} rounded-full transition-all" style="width:${pct}%"></div>
+                </div>
+                <div class="flex justify-between text-xs tabular-nums">
+                  <span class="font-bold">المتبقي: ${fmtMoney(rem)}</span>
+                  <span class="text-slate-500">${fmtMoney(paid)} / ${fmtMoney(total)} (${pct}%)</span>
+                </div>
+              </div>
+              ${d.note ? `<p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(d.note)}</p>` : ''}
+            </div>
+            ${rem > 0 ? `<button data-pay-debt="${d.id}" type="button" class="w-full py-2.5 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 hover:bg-brand-100 text-xs font-bold transition">+ تسجيل دفعة ${isOwe ? 'سداد' : 'استلام'}</button>` : `<div class="text-center text-xs font-bold text-emerald-600 py-1.5">مكتمل ومسدد بالكامل ✅</div>`}
+          </div>`;
+      }).join('');
+    }
+
+    function renderCalendarView() {
+      const grid = document.getElementById('calendarGrid');
+      if (!grid) return;
+      document.getElementById('calMonthLabel').textContent = `${MONTH_NAMES[calViewMonth]} ${calViewYear}`;
+
+      const firstDay = new Date(calViewYear, calViewMonth, 1);
+      const startWeekday = (firstDay.getDay() + 1) % 7; // Saturday = 0
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      let cells = '';
+      for (let i = 0; i < startWeekday; i++) {
+        cells += `<div class="h-14 sm:h-16 rounded-2xl bg-slate-50/50 dark:bg-slate-900/30"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const hasInc = state.scheduled.some(sc => sc.date === ds && sc.type === 'income');
+        const hasExp = state.scheduled.some(sc => sc.date === ds && sc.type === 'expense');
+        const hasBill = state.bills.some(b => Number(b.dueDay) === d);
+        const hasDebt = state.debts.some(db => db.dueDate === ds && Number(db.total) > Number(db.paid));
+        const isToday = ds === todayStr;
+        const isSel = ds === calSelectedDate;
+
+        cells += `
+          <button data-cal-day="${ds}" type="button" class="h-14 sm:h-16 rounded-2xl border p-1.5 flex flex-col items-center justify-between transition ${isSel ? 'border-brand-500 bg-brand-50 dark:bg-brand-950/50 ring-2 ring-brand-500/30' : isToday ? 'border-brand-300 dark:border-brand-700 bg-white dark:bg-slate-900' : 'border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300'}">
+            <span class="text-xs font-bold font-num ${isSel ? 'text-brand-700 dark:text-brand-300' : ''}">${d}</span>
+            <div class="flex items-center gap-1">
+              ${hasInc ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>' : ''}
+              ${hasExp ? '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>' : ''}
+              ${(hasBill || hasDebt) ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>' : ''}
+            </div>
+          </button>`;
+      }
+      grid.innerHTML = cells;
+
+      // Render selected day list
+      const dayTitle = document.getElementById('calSelectedDayTitle');
+      dayTitle.textContent = `مواعيد يوم ${calSelectedDate}`;
+      const listEl = document.getElementById('calSelectedDayList');
+      const dayNum = parseInt(calSelectedDate.split('-')[2], 10);
+
+      const schedItems = state.scheduled.filter(sc => sc.date === calSelectedDate);
+      const billItems = state.bills.filter(b => Number(b.dueDay) === dayNum);
+      const debtItems = state.debts.filter(db => db.dueDate === calSelectedDate && Number(db.total) > Number(db.paid));
+
+      if (schedItems.length === 0 && billItems.length === 0 && debtItems.length === 0) {
+        listEl.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">مفيش مواعيد مالية مسجلة في اليوم ده</div>`;
+        return;
+      }
+
+      let html = '';
+      schedItems.forEach(sc => {
+        const isInc = sc.type === 'income';
+        html += `
+          <div class="flex flex-wrap items-center justify-between gap-2 py-3">
+            <div>
+              <div class="text-sm font-bold flex items-center gap-2">
+                <span>${escapeHtml(sc.title)}</span>
+                ${sc.executed ? '<span class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 text-[10px] font-bold">تم التنفيذ</span>' : (sc.autoExecute ? '<span class="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 text-[10px] font-bold">تلقائي</span>' : '')}
+              </div>
+              <div class="text-[11px] ${isInc ? 'text-emerald-600' : 'text-rose-600'} font-bold tabular-nums">${isInc ? '+' : '-'}${fmtMoney(sc.amount)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${!sc.executed ? `<button data-exec-sched="${sc.id}" type="button" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">نفّذ الآن</button>` : ''}
+              <button data-del-sched="${sc.id}" type="button" class="w-8 h-8 rounded-xl hover:bg-rose-100 text-rose-500 flex items-center justify-center"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>`;
+      });
+
+      billItems.forEach(b => {
+        html += `
+          <div class="flex items-center justify-between gap-2 py-3">
+            <div>
+              <div class="text-sm font-bold">التزام ثابت: ${escapeHtml(b.name)}</div>
+              <div class="text-[11px] text-amber-600 font-bold tabular-nums">${fmtMoney(b.amount)}</div>
+            </div>
+            <button data-goto="plans" type="button" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-bold">الالتزامات</button>
+          </div>`;
+      });
+
+      debtItems.forEach(db => {
+        html += `
+          <div class="flex items-center justify-between gap-2 py-3">
+            <div>
+              <div class="text-sm font-bold">${db.type === 'owe' ? 'سداد دين:' : 'استلام دين:'} ${escapeHtml(db.person)}</div>
+              <div class="text-[11px] text-rose-600 font-bold tabular-nums">متبقي: ${fmtMoney(Number(db.total) - Number(db.paid))}</div>
+            </div>
+            <button data-goto="debts" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 text-xs font-bold">صفحة الديون</button>
+          </div>`;
+      });
+
+      listEl.innerHTML = html;
+      listEl.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.goto)));
+    }
+
+    function setDebtTypeUI(type) {
+      currentDebtType = type;
+      document.querySelectorAll('.debt-type-btn').forEach(btn => {
+        const active = btn.dataset.debtType === type;
+        btn.className = active
+          ? (type === 'owe' ? 'debt-type-btn py-2.5 rounded-xl text-sm font-bold transition bg-rose-600 text-white' : 'debt-type-btn py-2.5 rounded-xl text-sm font-bold transition bg-emerald-600 text-white')
+          : 'debt-type-btn py-2.5 rounded-xl text-sm font-bold transition text-slate-500';
+      });
+    }
+
+    function setSchedTypeUI(type) {
+      currentSchedType = type;
+      document.querySelectorAll('.sched-type-btn').forEach(btn => {
+        const active = btn.dataset.schedType === type;
+        btn.className = active
+          ? (type === 'expense' ? 'sched-type-btn py-2.5 rounded-xl text-sm font-bold transition bg-rose-600 text-white' : 'sched-type-btn py-2.5 rounded-xl text-sm font-bold transition bg-emerald-600 text-white')
+          : 'sched-type-btn py-2.5 rounded-xl text-sm font-bold transition text-slate-500';
+      });
+    }
+
+    function openAccountModal(acc = null) {
+      const sel = document.getElementById('accountProviderInput');
+      sel.innerHTML = ACCOUNT_PROVIDERS.map(p => `<option value="${p.key}">${p.label}</option>`).join('');
+      document.getElementById('accountModalTitle').textContent = acc ? 'تعديل الحساب' : 'إضافة حساب / محفظة';
+      document.getElementById('accountIdInput').value = acc ? acc.id : '';
+      sel.value = acc ? acc.provider : 'vodafone_cash';
+      document.getElementById('accountNameInput').value = acc ? acc.name : '';
+      document.getElementById('accountBalanceInput').value = acc ? acc.initialBalance : '0';
+      openModal('accountModal');
+    }
+
+    function openScheduledModal(defaultDate = '') {
+      setSchedTypeUI('expense');
+      document.getElementById('schedTitleInput').value = '';
+      document.getElementById('schedAmountInput').value = '';
+      document.getElementById('schedDateInput').value = defaultDate || calSelectedDate || new Date().toISOString().slice(0, 10);
+      populateAccountSelect('schedAccountInput');
+      document.getElementById('schedAutoInput').checked = true;
+      openModal('scheduledModal');
     }
 
     function renderPlansView() {
@@ -1902,6 +2765,12 @@
       document.getElementById('txCategoryInput').value = tx ? tx.category : (type === 'expense' ? 'food' : 'salary');
       document.getElementById('txDateInput').value = tx ? tx.date : new Date().toISOString().slice(0, 10);
       document.getElementById('txMethodInput').value = tx ? (tx.method || 'كاش') : 'كاش';
+      populateAccountSelect('txAccountInput', tx ? (tx.accountId || '') : '');
+      const recVal = tx && tx.recurrence ? tx.recurrence : 'none';
+      document.getElementById('txRecurrenceInput').value = recVal;
+      document.getElementById('txRecurrenceOptions').classList.toggle('hidden', recVal === 'none');
+      document.getElementById('txEndDateInput').value = tx && tx.endDate ? tx.endDate : '';
+      document.getElementById('txMaxCountInput').value = tx && tx.maxCount ? tx.maxCount : '';
       document.getElementById('txNoteInput').value = tx ? (tx.note || '') : '';
       openModal('txModal');
     }
@@ -1946,7 +2815,7 @@
 
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
-          ['txModal', 'goalModal', 'depositModal', 'billModal', 'budgetModal', 'confirmModal', 'mobileMoreModal'].forEach(closeModal);
+          ['txModal', 'goalModal', 'depositModal', 'billModal', 'budgetModal', 'accountModal', 'transferModal', 'debtModal', 'debtPayModal', 'scheduledModal', 'confirmModal', 'mobileMoreModal'].forEach(closeModal);
         }
       });
 
@@ -1998,15 +2867,28 @@
           showToast('من فضلك أدخل مبلغ صحيح أكبر من صفر', 'error');
           return;
         }
+        const accId = document.getElementById('txAccountInput').value;
+        const accObj = state.accounts.find(a => a.id === accId);
+        const recType = document.getElementById('txRecurrenceInput').value || 'none';
+        const endDate = document.getElementById('txEndDateInput').value || '';
+        const maxCountRaw = parseInt(document.getElementById('txMaxCountInput').value, 10);
         const payload = {
           id: id || uid('tx'),
           type: currentTxType,
           amount,
           category: document.getElementById('txCategoryInput').value,
           date: document.getElementById('txDateInput').value,
-          method: document.getElementById('txMethodInput').value,
+          method: accObj ? accObj.name : document.getElementById('txMethodInput').value,
+          accountId: accId || (state.accounts[0] && state.accounts[0].id) || 'acc_cash',
+          recurrence: recType,
+          endDate: recType !== 'none' ? endDate : '',
+          maxCount: recType !== 'none' && maxCountRaw > 0 ? maxCountRaw : '',
           note: document.getElementById('txNoteInput').value.trim(),
         };
+        if (recType !== 'none' && !id) {
+          payload.lastGeneratedDate = payload.date;
+          payload.generatedCount = 1;
+        }
         if (id) {
           const idx = state.transactions.findIndex(t => t.id === id);
           if (idx > -1) state.transactions[idx] = payload;
@@ -2016,6 +2898,7 @@
           state.isDemo = false;
           showToast('تمت إضافة المعاملة بنجاح');
         }
+        processScheduledAndRecurring();
         saveState();
         closeModal('txModal');
         renderAll();
@@ -2374,6 +3257,302 @@
         });
       });
 
+      // Recurrence options toggle
+      document.getElementById('txRecurrenceInput').addEventListener('change', e => {
+        document.getElementById('txRecurrenceOptions').classList.toggle('hidden', e.target.value === 'none');
+      });
+
+      // Accounts events
+      document.getElementById('addAccountBtn').addEventListener('click', () => openAccountModal());
+      document.getElementById('accountForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('accountIdInput').value;
+        const payload = {
+          id: id || uid('acc'),
+          provider: document.getElementById('accountProviderInput').value,
+          name: document.getElementById('accountNameInput').value.trim(),
+          initialBalance: Number(document.getElementById('accountBalanceInput').value) || 0,
+        };
+        if (id) {
+          const idx = state.accounts.findIndex(a => a.id === id);
+          if (idx > -1) state.accounts[idx] = payload;
+          showToast('تم تحديث الحساب');
+        } else {
+          state.accounts.push(payload);
+          showToast('تمت إضافة الحساب بنجاح');
+        }
+        saveState();
+        closeModal('accountModal');
+        renderAll();
+      });
+
+      document.getElementById('accountsGrid').addEventListener('click', e => {
+        const editB = e.target.closest('[data-edit-acc]');
+        const delB = e.target.closest('[data-del-acc]');
+        if (editB) {
+          const a = state.accounts.find(x => x.id === editB.dataset.editAcc);
+          if (a) openAccountModal(a);
+        }
+        if (delB) {
+          const aid = delB.dataset.delAcc;
+          askConfirm('حذف الحساب؟', 'سيتم حذف الحساب من القائمة (لن تُحذف المعاملات المسجلة).', () => {
+            state.accounts = state.accounts.filter(x => x.id !== aid);
+            saveState();
+            renderAll();
+            showToast('تم حذف الحساب');
+          });
+        }
+      });
+
+      // Transfer events
+      document.getElementById('openTransferBtn').addEventListener('click', () => {
+        if (state.accounts.length < 2) {
+          showToast('أضف حساباً آخر أولاً عشان تعمل تحويل بينهم', 'info');
+          return;
+        }
+        populateAccountSelect('transferFromInput', state.accounts[0].id);
+        populateAccountSelect('transferToInput', state.accounts[1].id);
+        document.getElementById('transferAmountInput').value = '';
+        document.getElementById('transferDateInput').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('transferNoteInput').value = '';
+        openModal('transferModal');
+      });
+
+      document.getElementById('transferForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const fromId = document.getElementById('transferFromInput').value;
+        const toId = document.getElementById('transferToInput').value;
+        const amount = Number(document.getElementById('transferAmountInput').value) || 0;
+        if (fromId === toId) {
+          showToast('اختر حسابين مختلفين للتحويل', 'error');
+          return;
+        }
+        state.transfers.unshift({
+          id: uid('tr'),
+          fromId,
+          toId,
+          amount,
+          date: document.getElementById('transferDateInput').value,
+          note: document.getElementById('transferNoteInput').value.trim(),
+        });
+        saveState();
+        closeModal('transferModal');
+        renderAll();
+        showToast('تم تنفيذ التحويل بين الحسابات');
+      });
+
+      document.getElementById('transfersList').addEventListener('click', e => {
+        const delB = e.target.closest('[data-del-tr]');
+        if (!delB) return;
+        const tid = delB.dataset.delTr;
+        askConfirm('حذف التحويل؟', 'سيتم عكس أثر التحويل على أرصدة الحسابين.', () => {
+          state.transfers = state.transfers.filter(x => x.id !== tid);
+          saveState();
+          renderAll();
+          showToast('تم حذف التحويل');
+        });
+      });
+
+      // Debts events
+      document.querySelectorAll('.debt-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          debtFilter = btn.dataset.debtFilter;
+          renderDebtsView();
+          refreshIcons();
+        });
+      });
+      document.querySelectorAll('.debt-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => setDebtTypeUI(btn.dataset.debtType));
+      });
+      document.getElementById('addDebtBtn').addEventListener('click', () => {
+        document.getElementById('debtModalTitle').textContent = 'إضافة دين / قسط';
+        document.getElementById('debtIdInput').value = '';
+        setDebtTypeUI('owe');
+        document.getElementById('debtPersonInput').value = '';
+        document.getElementById('debtTotalInput').value = '';
+        document.getElementById('debtPaidInput').value = '0';
+        document.getElementById('debtDueInput').value = '';
+        document.getElementById('debtNoteInput').value = '';
+        openModal('debtModal');
+      });
+      document.getElementById('debtForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('debtIdInput').value;
+        const payload = {
+          id: id || uid('debt'),
+          type: currentDebtType,
+          person: document.getElementById('debtPersonInput').value.trim(),
+          total: Number(document.getElementById('debtTotalInput').value) || 0,
+          paid: Number(document.getElementById('debtPaidInput').value) || 0,
+          dueDate: document.getElementById('debtDueInput').value || '',
+          note: document.getElementById('debtNoteInput').value.trim(),
+        };
+        if (id) {
+          const idx = state.debts.findIndex(d => d.id === id);
+          if (idx > -1) state.debts[idx] = payload;
+          showToast('تم تحديث بيانات الدين');
+        } else {
+          state.debts.unshift(payload);
+          showToast('تمت إضافة الدين بنجاح');
+        }
+        saveState();
+        closeModal('debtModal');
+        renderAll();
+      });
+
+      document.getElementById('debtsGrid').addEventListener('click', e => {
+        const payB = e.target.closest('[data-pay-debt]');
+        const editB = e.target.closest('[data-edit-debt]');
+        const delB = e.target.closest('[data-del-debt]');
+        if (payB) {
+          const d = state.debts.find(x => x.id === payB.dataset.payDebt);
+          if (!d) return;
+          const rem = Math.max(0, Number(d.total) - Number(d.paid));
+          document.getElementById('debtPayId').value = d.id;
+          document.getElementById('debtPayLabel').textContent = `${d.person} — المتبقي: ${fmtMoney(rem)}`;
+          document.getElementById('debtPayAmountInput').value = rem;
+          populateAccountSelect('debtPayAccountInput');
+          openModal('debtPayModal');
+        }
+        if (editB) {
+          const d = state.debts.find(x => x.id === editB.dataset.editDebt);
+          if (!d) return;
+          document.getElementById('debtModalTitle').textContent = 'تعديل الدين';
+          document.getElementById('debtIdInput').value = d.id;
+          setDebtTypeUI(d.type);
+          document.getElementById('debtPersonInput').value = d.person;
+          document.getElementById('debtTotalInput').value = d.total;
+          document.getElementById('debtPaidInput').value = d.paid;
+          document.getElementById('debtDueInput').value = d.dueDate || '';
+          document.getElementById('debtNoteInput').value = d.note || '';
+          openModal('debtModal');
+        }
+        if (delB) {
+          const did = delB.dataset.delDebt;
+          askConfirm('حذف الدين؟', 'سيتم حذف هذا الدين من السجل.', () => {
+            state.debts = state.debts.filter(x => x.id !== did);
+            saveState();
+            renderAll();
+            showToast('تم حذف الدين');
+          });
+        }
+      });
+
+      document.getElementById('debtPayForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const did = document.getElementById('debtPayId').value;
+        const amt = Number(document.getElementById('debtPayAmountInput').value) || 0;
+        const accId = document.getElementById('debtPayAccountInput').value;
+        const logTx = document.getElementById('debtPayLogTx').checked;
+        const d = state.debts.find(x => x.id === did);
+        if (!d || amt <= 0) return;
+        d.paid = Math.min(Number(d.total), Number(d.paid) + amt);
+        if (logTx) {
+          const accObj = state.accounts.find(a => a.id === accId);
+          state.transactions.unshift({
+            id: uid('tx_debt'),
+            type: d.type === 'owe' ? 'expense' : 'income',
+            amount: amt,
+            category: d.type === 'owe' ? 'other_exp' : 'other_inc',
+            date: new Date().toISOString().slice(0, 10),
+            method: accObj ? accObj.name : 'كاش',
+            accountId: accId,
+            note: `${d.type === 'owe' ? 'سداد دين:' : 'استلام دين:'} ${d.person}`,
+          });
+        }
+        saveState();
+        closeModal('debtPayModal');
+        renderAll();
+        showToast('تم تسجيل الدفعة بنجاح');
+      });
+
+      // Calendar events
+      document.getElementById('calPrevBtn').addEventListener('click', () => {
+        calViewMonth--;
+        if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+        renderCalendarView();
+        refreshIcons();
+      });
+      document.getElementById('calNextBtn').addEventListener('click', () => {
+        calViewMonth++;
+        if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+        renderCalendarView();
+        refreshIcons();
+      });
+      document.getElementById('calTodayBtn').addEventListener('click', () => {
+        const now = new Date();
+        calViewYear = now.getFullYear();
+        calViewMonth = now.getMonth();
+        calSelectedDate = now.toISOString().slice(0, 10);
+        renderCalendarView();
+        refreshIcons();
+      });
+      document.getElementById('calendarGrid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-cal-day]');
+        if (!btn) return;
+        calSelectedDate = btn.dataset.calDay;
+        renderCalendarView();
+        refreshIcons();
+      });
+      document.getElementById('addScheduledBtn').addEventListener('click', () => openScheduledModal(calSelectedDate));
+      document.getElementById('calAddForSelectedBtn').addEventListener('click', () => openScheduledModal(calSelectedDate));
+      document.querySelectorAll('.sched-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => setSchedTypeUI(btn.dataset.schedType));
+      });
+      document.getElementById('scheduledForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const item = {
+          id: uid('sched'),
+          type: currentSchedType,
+          title: document.getElementById('schedTitleInput').value.trim(),
+          amount: Number(document.getElementById('schedAmountInput').value) || 0,
+          date: document.getElementById('schedDateInput').value,
+          accountId: document.getElementById('schedAccountInput').value,
+          autoExecute: document.getElementById('schedAutoInput').checked,
+          executed: false,
+        };
+        state.scheduled.push(item);
+        calSelectedDate = item.date;
+        processScheduledAndRecurring();
+        saveState();
+        closeModal('scheduledModal');
+        renderAll();
+        showToast('تمت إضافة الموعد للتقويم');
+      });
+
+      document.getElementById('calSelectedDayList').addEventListener('click', e => {
+        const execB = e.target.closest('[data-exec-sched]');
+        const delB = e.target.closest('[data-del-sched]');
+        if (execB) {
+          const item = state.scheduled.find(x => x.id === execB.dataset.execSched);
+          if (!item || item.executed) return;
+          item.executed = true;
+          const acc = state.accounts.find(a => a.id === item.accountId) || state.accounts[0];
+          state.transactions.unshift({
+            id: uid('tx_sched'),
+            type: item.type,
+            amount: Number(item.amount || 0),
+            category: item.type === 'income' ? 'other_inc' : 'other_exp',
+            date: new Date().toISOString().slice(0, 10),
+            method: acc ? acc.name : 'كاش',
+            accountId: acc ? acc.id : 'acc_cash',
+            note: `تنفيذ موعد: ${item.title}`,
+          });
+          saveState();
+          renderAll();
+          showToast('تم تنفيذ الموعد وتسجيله في المعاملات');
+        }
+        if (delB) {
+          const sid = delB.dataset.delSched;
+          askConfirm('حذف الموعد؟', 'سيتم حذف هذا الموعد من التقويم.', () => {
+            state.scheduled = state.scheduled.filter(x => x.id !== sid);
+            saveState();
+            renderAll();
+            showToast('تم حذف الموعد');
+          });
+        }
+      });
+
       // Confirm modal OK button
       document.getElementById('confirmOkBtn').addEventListener('click', () => {
         closeModal('confirmModal');
@@ -2403,6 +3582,8 @@
 
     // Boot
     applyTheme();
+    ensureStateShape();
+    processScheduledAndRecurring();
     bindEvents();
     switchTab('dashboard');
     updateSyncUI();
