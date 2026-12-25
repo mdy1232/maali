@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maali-pwa-v6';
+const CACHE_NAME = 'maali-pwa-v7';
 const CORE_ASSETS = [
   './',
   './index.html',

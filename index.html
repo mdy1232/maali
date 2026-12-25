@@ -177,7 +177,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased">
 
-  <!-- Cloud Sign-In Overlay (Personal Account Only — No Sign-Up) -->
+  <!-- Cloud Sign-In / Sign-Up Overlay (Isolated Per-User Accounts) -->
   <div id="authOverlay" class="fixed inset-0 z-[95] hidden bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
       <div class="text-center">
@@ -185,7 +185,12 @@
           <i data-lucide="wallet" class="w-7 h-7"></i>
         </div>
         <h2 class="text-xl font-extrabold">مَالي</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">سجّل الدخول بحسابك الخاص لمزامنة بياناتك بين الموبايل واللاب</p>
+        <p id="authSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">سجّل الدخول بحسابك الخاص لمزامنة بياناتك بين الموبايل واللاب</p>
+      </div>
+
+      <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 gap-1" role="tablist">
+        <button type="button" data-auth-mode="login" class="auth-mode-btn py-2 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-400 shadow-sm">تسجيل الدخول</button>
+        <button type="button" data-auth-mode="signup" class="auth-mode-btn py-2 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400">إنشاء حساب جديد</button>
       </div>
 
       <form id="authLoginForm" class="space-y-3.5">
@@ -197,6 +202,11 @@
         <div>
           <label for="authPasswordInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">كلمة المرور</label>
           <input id="authPasswordInput" type="password" required autocomplete="current-password" placeholder="••••••••" dir="ltr"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-num text-left focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div id="authConfirmWrap" class="hidden">
+          <label for="authConfirmPasswordInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">تأكيد كلمة المرور</label>
+          <input id="authConfirmPasswordInput" type="password" autocomplete="new-password" placeholder="••••••••" dir="ltr"
             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-num text-left focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
         <p id="authErrorMsg" class="text-xs text-rose-500 min-h-[16px] text-center"></p>
@@ -2788,12 +2798,18 @@
           return 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
         case 'auth/invalid-email':
           return 'صيغة البريد الإلكتروني غير صحيحة';
+        case 'auth/email-already-in-use':
+          return 'البريد ده مسجّل بالفعل — جرّب تسجيل الدخول';
+        case 'auth/weak-password':
+          return 'كلمة المرور ضعيفة — اكتب 6 حروف أو أرقام على الأقل';
+        case 'auth/operation-not-allowed':
+          return 'التسجيل بالإيميل غير مفعّل في إعدادات Firebase حالياً';
         case 'auth/too-many-requests':
           return 'محاولات كتير، استنى شوية وحاول تاني';
         case 'auth/network-request-failed':
           return 'مفيش اتصال بالإنترنت حالياً';
         default:
-          return 'تعذّر تسجيل الدخول، حاول مرة أخرى';
+          return 'تعذّر إتمام العملية، حاول مرة أخرى';
       }
     }
 
@@ -5031,7 +5047,40 @@
         showToast('تم مسح جميع البيانات');
       });
 
-      // Cloud Auth events
+      // Cloud Auth events (Login + Sign-Up)
+      let currentAuthMode = 'login';
+      function setAuthMode(mode) {
+        currentAuthMode = mode === 'signup' ? 'signup' : 'login';
+        const isSignup = currentAuthMode === 'signup';
+        document.querySelectorAll('.auth-mode-btn').forEach(b => {
+          const active = b.dataset.authMode === currentAuthMode;
+          b.className = active
+            ? 'auth-mode-btn py-2 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-400 shadow-sm'
+            : 'auth-mode-btn py-2 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400';
+        });
+        const confirmWrap = document.getElementById('authConfirmWrap');
+        const confirmInp = document.getElementById('authConfirmPasswordInput');
+        if (confirmWrap) confirmWrap.classList.toggle('hidden', !isSignup);
+        if (confirmInp) {
+          confirmInp.required = isSignup;
+          if (!isSignup) confirmInp.value = '';
+        }
+        const pwInp = document.getElementById('authPasswordInput');
+        if (pwInp) pwInp.autocomplete = isSignup ? 'new-password' : 'current-password';
+        const sub = document.getElementById('authSubtitle');
+        if (sub) {
+          sub.textContent = isSignup
+            ? 'اعمل حسابك الخاص ليكون ليك بياناتك المنفصلة تماماً والمحفوظة على السحابة'
+            : 'سجّل الدخول بحسابك الخاص لمزامنة بياناتك بين الموبايل واللاب';
+        }
+        const btn = document.getElementById('authSubmitBtn');
+        if (btn) btn.innerHTML = `<span>${isSignup ? 'إنشاء حساب جديد' : 'تسجيل الدخول'}</span>`;
+        document.getElementById('authErrorMsg').textContent = '';
+      }
+      document.querySelectorAll('.auth-mode-btn').forEach(b => {
+        b.addEventListener('click', () => setAuthMode(b.dataset.authMode));
+      });
+
       document.getElementById('authLoginForm').addEventListener('submit', async e => {
         e.preventDefault();
         if (!fbAuth) {
@@ -5040,19 +5089,38 @@
         }
         const email = document.getElementById('authEmailInput').value.trim();
         const password = document.getElementById('authPasswordInput').value;
+        const confirmPassword = document.getElementById('authConfirmPasswordInput').value;
         const errEl = document.getElementById('authErrorMsg');
         const btn = document.getElementById('authSubmitBtn');
+        const isSignup = currentAuthMode === 'signup';
         errEl.textContent = '';
+
+        if (isSignup) {
+          if (password.length < 6) {
+            errEl.textContent = 'كلمة المرور لازم تكون 6 حروف أو أرقام على الأقل';
+            return;
+          }
+          if (password !== confirmPassword) {
+            errEl.textContent = 'كلمتا المرور غير متطابقتين';
+            return;
+          }
+        }
+
         btn.disabled = true;
-        btn.innerHTML = '<span>جاري الدخول...</span>';
+        btn.innerHTML = `<span>${isSignup ? 'جاري إنشاء الحساب...' : 'جاري الدخول...'}</span>`;
         try {
-          await fbAuth.signInWithEmailAndPassword(email, password);
-          showToast('تم تسجيل الدخول وتفعيل المزامنة السحابية');
+          if (isSignup) {
+            await fbAuth.createUserWithEmailAndPassword(email, password);
+            showToast('تم إنشاء حسابك الخاص بنجاح وتفعيل المزامنة');
+          } else {
+            await fbAuth.signInWithEmailAndPassword(email, password);
+            showToast('تم تسجيل الدخول وتفعيل المزامنة السحابية');
+          }
         } catch (err) {
           errEl.textContent = mapAuthError(err && err.code);
         } finally {
           btn.disabled = false;
-          btn.innerHTML = '<span>تسجيل الدخول</span>';
+          btn.innerHTML = `<span>${isSignup ? 'إنشاء حساب جديد' : 'تسجيل الدخول'}</span>`;
         }
       });
 
