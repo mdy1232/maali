@@ -85,6 +85,66 @@
       background: rgba(16, 185, 129, 0.14) !important;
       transform: scale(1.02);
     }
+    /* Unified 3-layer card system (Edit 4) */
+    .app-card {
+      background-color: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .dark .app-card {
+      background-color: #0f172a;
+      border-color: #1e293b;
+      box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+    }
+    .app-card-inner {
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .dark .app-card-inner {
+      border-color: #1e293b;
+    }
+    .app-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .app-card-title {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .app-grid-4 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
+    @media (min-width: 640px) { .app-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1280px) { .app-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .app-grid-3 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
+    @media (min-width: 768px) { .app-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1280px) { .app-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .app-grid-2 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
+    @media (min-width: 768px) { .app-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* Collapsible Desktop Sidebar (Edit 5) */
+    @media (min-width: 1024px) {
+      #desktopSidebar.sidebar-collapsed { width: 72px; }
+      #mainContentArea.sidebar-collapsed { margin-right: 72px; }
+      #desktopSidebar.sidebar-collapsed .sidebar-label,
+      #desktopSidebar.sidebar-collapsed .sidebar-brand-text,
+      #desktopSidebar.sidebar-collapsed .sidebar-footer-text,
+      #desktopSidebar.sidebar-collapsed .nav-archive-btn { display: none !important; }
+      #desktopSidebar.sidebar-collapsed .sidebar-brand-wrap { justify-content: center; padding-left: 8px; padding-right: 8px; }
+      #desktopSidebar.sidebar-collapsed .sidebar-header-row { flex-direction: column; gap: 8px; padding: 14px 8px; }
+      #desktopSidebar.sidebar-collapsed .nav-btn-row { justify-content: center; }
+      #desktopSidebar.sidebar-collapsed .nav-btn { justify-content: center; padding-left: 0; padding-right: 0; }
+      #desktopSidebar.sidebar-collapsed #sidebarAddBtn span { display: none; }
+      #desktopSidebar.sidebar-collapsed #sidebarAddBtn { padding-left: 0; padding-right: 0; }
+    }
+    .nav-order-row.dragging-row { opacity: 0.5; background: rgba(16, 185, 129, 0.12); }
+    .touch-handle { touch-action: none; }
     .pb-safe {
       padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
@@ -152,15 +212,21 @@
 
   <div class="flex min-h-screen">
     <!-- Desktop Sidebar -->
-    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:right-0 bg-white dark:bg-slate-900 border-l border-slate-200/80 dark:border-slate-800 z-30">
-      <div class="p-6 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-brand-500/25">
-          <i data-lucide="wallet" class="w-5 h-5"></i>
+    <aside id="desktopSidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:right-0 bg-white dark:bg-slate-900 border-l border-slate-200/80 dark:border-slate-800 z-30 transition-all duration-200">
+      <div class="sidebar-header-row p-5 flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800">
+        <div class="sidebar-brand-wrap flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-brand-500 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-brand-500/25">
+            <i data-lucide="wallet" class="w-5 h-5"></i>
+          </div>
+          <div class="sidebar-brand-text min-w-0">
+            <h1 class="text-lg font-extrabold tracking-tight leading-tight">مَالي</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">مساحتك المالية الخاصة</p>
+          </div>
         </div>
-        <div>
-          <h1 class="text-lg font-extrabold tracking-tight leading-tight">مَالي</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">مساحتك المالية الخاصة</p>
-        </div>
+        <button id="sidebarCollapseBtn" type="button" title="تصغير / تكبير القائمة"
+          class="w-8 h-8 shrink-0 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition">
+          <i data-lucide="panel-right-close" class="w-4 h-4"></i>
+        </button>
       </div>
 
       <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto" id="desktopNav">
@@ -208,13 +274,13 @@
           <span>إضافة معاملة</span>
         </button>
         <div class="flex items-center justify-between px-2 pt-1 text-xs text-slate-500 dark:text-slate-400">
-          <span id="sidebarSyncStatus" class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-400"></span> جاري الاتصال...</span>
+          <span id="sidebarSyncStatus" class="sidebar-footer-text flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-400"></span> جاري الاتصال...</span>
         </div>
       </div>
     </aside>
 
     <!-- Main Content Area -->
-    <div class="flex-1 lg:mr-64 flex flex-col min-w-0">
+    <div id="mainContentArea" class="flex-1 lg:mr-64 flex flex-col min-w-0 transition-all duration-200">
       <!-- Top Header -->
       <header class="sticky top-0 z-20 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -274,13 +340,45 @@
         </div>
       </div>
 
+      <!-- Backup Reminder Banner (Edit 10) -->
+      <div id="backupReminderBanner" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-blue-50 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/60 text-blue-900 dark:text-blue-200 rounded-2xl px-4 py-3 text-xs sm:text-sm">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0"></i>
+            <span>عدّى شهر على آخر نسخة احتياطية: صدّر نسخة</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="backupBannerExportBtn" type="button" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition">صدّر نسخة</button>
+            <button id="backupBannerDismissBtn" type="button" class="px-2.5 py-1.5 rounded-xl hover:bg-blue-200/50 dark:hover:bg-blue-900/50 text-xs font-semibold transition">إغلاق</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Views Container -->
       <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 pb-28 lg:pb-10 space-y-6">
 
         <!-- VIEW 1: DASHBOARD -->
-        <section id="view-dashboard" class="tab-view space-y-6">
+        <section id="view-dashboard" class="tab-view space-y-5">
+          <!-- Quick Daily Expense Trigger & Inline Bar (Edit 9) -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button id="quickExpToggleBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+              <span>+ مصروف سريع</span>
+            </button>
+            <div id="quickExpBar" class="hidden flex-1 min-w-[260px] app-card !p-3 flex flex-wrap items-center gap-2.5 border-rose-200 dark:border-rose-900/60">
+              <input id="quickExpAmount" type="number" min="1" step="1" value="50" aria-label="المبلغ السريع"
+                class="w-24 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-extrabold font-num focus:outline-none focus:ring-2 focus:ring-rose-500" />
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-qcat="food" class="qcat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white transition">أكل وشرب</button>
+                <button type="button" data-qcat="transport" class="qcat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">مواصلات</button>
+                <button type="button" data-qcat="other_exp" class="qcat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">مصاريف أخرى</button>
+              </div>
+              <button id="quickExpSubmitBtn" type="button" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition mr-auto">سجل</button>
+            </div>
+          </div>
+
           <!-- KPI Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             <div class="glass-card bg-gradient-to-br from-slate-900 to-slate-800 dark:from-brand-900 dark:to-slate-900 text-white rounded-3xl p-5 shadow-md">
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-medium text-slate-300">إجمالي الرصيد المتاح</span>
@@ -292,7 +390,28 @@
               <p id="kpiTotalBalanceSub" class="text-[11px] text-slate-300 mt-1.5">رصيد محفظة الكاش الأساسية</p>
             </div>
 
-            <div class="glass-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5">
+            <!-- Next Month Expected Salary & Available (Edit 2 & Edit 11) -->
+            <div class="glass-card app-card flex flex-col justify-between gap-2">
+              <div>
+                <div class="app-card-header !mb-2">
+                  <span class="text-xs font-bold text-slate-600 dark:text-slate-300">مرتب الشهر الجاي المتوقع</span>
+                  <div class="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
+                  </div>
+                </div>
+                <div id="kpiNextSalary" class="text-2xl font-extrabold text-teal-700 dark:text-teal-400 tabular-nums">0</div>
+                <p id="kpiNextSalarySub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">مفيش سلفة متبقية</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="text-slate-600 dark:text-slate-300">المتاح للصرف الشهر الجاي</span>
+                  <span id="kpiNextAvailable" class="tabular-nums text-brand-700 dark:text-brand-400">0</span>
+                </div>
+                <p id="kpiNextAvailableDetail" class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums"></p>
+              </div>
+            </div>
+
+            <div class="glass-card app-card">
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-medium text-slate-500 dark:text-slate-400">دخل الشهر (كاش)</span>
                 <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
@@ -303,7 +422,7 @@
               <p id="kpiMonthIncomeCount" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">0 عملية دخل</p>
             </div>
 
-            <div class="glass-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5">
+            <div class="glass-card app-card">
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-medium text-slate-500 dark:text-slate-400">مصاريف الشهر (كاش)</span>
                 <div class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
@@ -314,7 +433,7 @@
               <p id="kpiMonthExpenseCount" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">0 عملية مصروف</p>
             </div>
 
-            <div class="glass-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5">
+            <div class="glass-card app-card">
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-medium text-slate-500 dark:text-slate-400">صافي التوفير الشهري</span>
                 <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
@@ -328,7 +447,7 @@
 
           <!-- Grouped Auto-Summary & Debts Mini Card -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="md:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="md:col-span-2 app-card space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="text-xs sm:text-sm font-bold flex items-center gap-2">
                   <i data-lucide="layers" class="w-4 h-4 text-brand-600"></i>
@@ -337,15 +456,15 @@
                 <button data-goto="calendar" type="button" class="text-[11px] font-semibold text-brand-600 dark:text-brand-400 hover:underline">عرض التقويم</button>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center">
-                <div class="rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/50 p-3">
+                <div class="app-card-inner bg-rose-50/80 dark:bg-rose-950/40 border-rose-100 dark:border-rose-900/50">
                   <div class="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">إجمالي المصاريف + الالتزامات</div>
                   <div id="sumAllCommitments" class="text-sm sm:text-base font-extrabold text-rose-700 dark:text-rose-300 mt-1 tabular-nums">0</div>
                 </div>
-                <div class="rounded-2xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/50 p-3">
+                <div class="app-card-inner bg-amber-50/80 dark:bg-amber-950/40 border-amber-100 dark:border-amber-900/50">
                   <div class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold">التزامات ومواعيد غير مدفوعة</div>
                   <div id="sumUpcomingBills" class="text-sm sm:text-base font-extrabold text-amber-700 dark:text-amber-300 mt-1 tabular-nums">0</div>
                 </div>
-                <div class="col-span-2 sm:col-span-1 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/50 p-3">
+                <div class="col-span-2 sm:col-span-1 app-card-inner bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-100 dark:border-emerald-900/50">
                   <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">دخل قادم في التقويم</div>
                   <div id="sumUpcomingIncome" class="text-sm sm:text-base font-extrabold text-emerald-700 dark:text-emerald-300 mt-1 tabular-nums">0</div>
                 </div>
@@ -378,7 +497,7 @@
 
           <!-- Charts Row -->
           <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
-            <div class="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5">
+            <div class="lg:col-span-3 app-card">
               <div class="flex items-center justify-between mb-4">
                 <div>
                   <h3 class="font-bold text-sm sm:text-base">الدخل مقابل المصاريف</h3>
@@ -390,7 +509,7 @@
               </div>
             </div>
 
-            <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5">
+            <div class="lg:col-span-2 app-card">
               <div class="flex items-center justify-between mb-4">
                 <div>
                   <h3 class="font-bold text-sm sm:text-base">توزيع المصاريف</h3>
@@ -409,7 +528,7 @@
 
           <!-- Recent Transactions & Goals Preview -->
           <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
-            <div class="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5">
+            <div class="lg:col-span-3 app-card">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="font-bold text-sm sm:text-base">أحدث المعاملات</h3>
                 <button data-goto="transactions" type="button" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">عرض الكل</button>
@@ -417,7 +536,7 @@
               <div id="recentTransactionsList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
             </div>
 
-            <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5">
+            <div class="lg:col-span-2 app-card">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="font-bold text-sm sm:text-base">تقدم الأهداف المالية</h3>
                 <button data-goto="plans" type="button" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">إدارة الأهداف</button>
@@ -429,7 +548,7 @@
 
         <!-- VIEW 2: TRANSACTIONS -->
         <section id="view-transactions" class="tab-view hidden space-y-5">
-          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="app-card space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="font-bold text-base">سجل المصاريف والمدخلات</h3>
@@ -465,14 +584,14 @@
             </div>
           </div>
 
-          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden">
+          <div class="app-card !p-0 overflow-hidden">
             <div id="transactionsList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
           </div>
         </section>
 
         <!-- VIEW 3: BUDGETS -->
         <section id="view-budgets" class="tab-view hidden space-y-5">
-          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5">
+          <div class="app-card">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
               <div>
                 <h3 class="font-bold text-base">ملخص الميزانية الشهرية</h3>
@@ -493,7 +612,7 @@
             </div>
           </div>
 
-          <div id="budgetCategoriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="budgetCategoriesGrid" class="app-grid-2"></div>
         </section>
 
         <!-- VIEW 4: PLANS, GOALS & BILLS -->
@@ -509,7 +628,7 @@
                 <i data-lucide="plus" class="w-4 h-4"></i> هدف جديد
               </button>
             </div>
-            <div id="goalsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+            <div id="goalsGrid" class="app-grid-3"></div>
           </div>
 
           <!-- Purchases List -->
@@ -523,7 +642,7 @@
                 <i data-lucide="plus" class="w-4 h-4"></i> إضافة مشتريات
               </button>
             </div>
-            <div id="purchasesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+            <div id="purchasesGrid" class="app-grid-3"></div>
           </div>
         </section>
 
@@ -531,7 +650,7 @@
         <section id="view-calculator" class="tab-view hidden space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <!-- 50/30/20 Rule Planner -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-5">
+            <div class="app-card sm:p-6 space-y-5">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-2xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center">
                   <i data-lucide="sliders" class="w-5 h-5"></i>
@@ -597,7 +716,7 @@
             </div>
 
             <!-- Savings Target Calculator -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-5">
+            <div class="app-card sm:p-6 space-y-5">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-2xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center">
                   <i data-lucide="hourglass" class="w-5 h-5"></i>
@@ -644,7 +763,7 @@
             </div>
 
             <!-- Loan / Installment Calculator -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="app-card sm:p-6 space-y-4">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
                   <i data-lucide="percent" class="w-5 h-5"></i>
@@ -689,7 +808,7 @@
             </div>
 
             <!-- Emergency Fund Calculator -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="app-card sm:p-6 space-y-4">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                   <i data-lucide="shield" class="w-5 h-5"></i>
@@ -720,7 +839,7 @@
             </div>
 
             <!-- Compound Growth Calculator -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="app-card sm:p-6 space-y-4">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                   <i data-lucide="trending-up" class="w-5 h-5"></i>
@@ -765,7 +884,7 @@
             </div>
 
             <!-- Live Net Worth & Zakat Calculator -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="app-card sm:p-6 space-y-4">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                   <i data-lucide="scale" class="w-5 h-5"></i>
@@ -802,7 +921,7 @@
 
         <!-- VIEW: ACCOUNTS & WALLETS -->
         <section id="view-accounts" class="tab-view hidden space-y-5">
-          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="app-card flex flex-wrap items-center justify-between gap-4">
             <div>
               <h3 class="font-bold text-base">الحسابات والمحافظ والبنوك</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">إجمالي الأرصدة في كل حساباتك ومحافظك مجتمعة</p>
@@ -818,9 +937,9 @@
             </div>
           </div>
 
-          <div id="accountsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          <div id="accountsGrid" class="app-grid-3"></div>
 
-          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden">
+          <div class="app-card !p-0 overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <h4 class="font-bold text-sm">سجل التحويلات الداخلية بين الحسابات</h4>
               <span class="text-[11px] text-slate-400">لا يُحسب كدخل أو مصروف</span>
@@ -831,7 +950,7 @@
 
         <!-- VIEW: DEBTS -->
         <section id="view-debts" class="tab-view hidden space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="app-grid-3">
             <div class="bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-900/60 rounded-3xl p-5">
               <div class="text-xs font-semibold text-rose-600 dark:text-rose-400">إجمالي الديون عليّا (المتبقي)</div>
               <div id="debtPageTotalOwe" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 tabular-nums">0</div>
@@ -840,7 +959,7 @@
               <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">إجمالي الديون ليا (المتبقي)</div>
               <div id="debtPageTotalOwed" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">0</div>
             </div>
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 flex flex-col justify-between gap-3">
+            <div class="app-card flex flex-col justify-between gap-3">
               <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">صافي الموقف (ليا − عليّا)</div>
               <div id="debtPageNet" class="text-2xl font-extrabold tabular-nums">0</div>
             </div>
@@ -857,7 +976,7 @@
             </button>
           </div>
 
-          <div id="debtsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="debtsGrid" class="app-grid-2"></div>
 
           <!-- Twin Lists: Fixed Monthly Expenses & Fixed Monthly Incomes -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2 border-t border-slate-200/60 dark:border-slate-800">
@@ -879,7 +998,7 @@
                   <span id="billsTotalSub" class="block text-[10px] text-rose-600/80 dark:text-rose-400/80"></span>
                 </div>
               </div>
-              <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden">
+              <div class="app-card !p-0 overflow-hidden">
                 <div id="billsList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
               </div>
             </div>
@@ -902,7 +1021,7 @@
                   <span id="fixedIncTotalSub" class="block text-[10px] text-emerald-600/80 dark:text-emerald-400/80"></span>
                 </div>
               </div>
-              <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden">
+              <div class="app-card !p-0 overflow-hidden">
                 <div id="fixedIncomesList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
               </div>
             </div>
@@ -913,7 +1032,7 @@
         <section id="view-calendar" class="tab-view hidden space-y-5">
           <div class="grid grid-cols-1 xl:grid-cols-[1fr_290px] gap-4 items-start">
             <!-- Main Calendar Grid -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="app-card space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2">
                   <button id="calPrevBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
@@ -955,7 +1074,7 @@
             </aside>
           </div>
 
-          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 space-y-3">
+          <div class="app-card space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h4 id="calSelectedDayTitle" class="font-bold text-sm sm:text-base">مواعيد اليوم المختار</h4>
@@ -971,7 +1090,7 @@
         <section id="view-settings" class="tab-view hidden space-y-5">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- Cloud Sync Account Card -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="app-card flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-2xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
                 <i data-lucide="cloud" class="w-5 h-5"></i>
@@ -995,7 +1114,7 @@
           </div>
 
           <!-- General Preferences -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 space-y-5">
+            <div class="app-card space-y-5">
               <h3 class="font-bold text-base flex items-center gap-2">
                 <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand-600"></i>
                 تفضيلات الاستخدام
@@ -1030,7 +1149,7 @@
             </div>
 
             <!-- Backup & Data Management -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 space-y-4">
+            <div class="app-card space-y-4">
               <h3 class="font-bold text-base flex items-center gap-2">
                 <i data-lucide="database" class="w-4 h-4 text-brand-600"></i>
                 النسخ الاحتياطي ونقل البيانات بين الموبايل واللاب
@@ -1040,9 +1159,12 @@
               </p>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button id="exportJsonBtn" type="button" class="py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-                  <i data-lucide="download" class="w-4 h-4"></i> تصدير نسخة (JSON)
-                </button>
+                <div class="space-y-1">
+                  <button id="exportJsonBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <i data-lucide="download" class="w-4 h-4"></i> تصدير نسخة (JSON)
+                  </button>
+                  <p id="lastExportLabel" class="text-[11px] text-slate-500 dark:text-slate-400 text-center">لسه ما صدّرت نسخة</p>
+                </div>
                 <button id="exportCsvBtn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
                   <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> تصدير جدول (CSV)
                 </button>
@@ -1065,7 +1187,32 @@
             </div>
           </div>
 
-          <div class="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/60 rounded-3xl p-5 text-xs sm:text-sm text-blue-900 dark:text-blue-200 leading-relaxed flex gap-3">
+          <!-- Page Order & Archived Pages (Edit 3 & Edit 6) -->
+          <div class="app-grid-2">
+            <div id="navOrderSection" class="app-card">
+              <div class="app-card-header">
+                <h3 class="app-card-title flex items-center gap-2">
+                  <i data-lucide="list-ordered" class="w-4 h-4 text-brand-600"></i>
+                  ترتيب الصفحات (موبايل ولاب)
+                </h3>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">اسحب من المقبض أو استخدم أزرار فوق/تحت — أول 4 صفحات ظاهرة في الشريط السفلي للموبايل والباقي في «المزيد».</p>
+              <div id="navOrderList" class="space-y-2"></div>
+            </div>
+
+            <div id="archivedPagesSection" class="app-card">
+              <div class="app-card-header">
+                <h3 class="app-card-title flex items-center gap-2">
+                  <i data-lucide="archive" class="w-4 h-4 text-amber-500"></i>
+                  الصفحات المؤرشفة
+                </h3>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">الصفحات المخفية بتفضل بياناتها محفوظة وتقدر تسترجعها في نفس مكانها في أي وقت.</p>
+              <div id="archivedPagesList" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="app-card bg-blue-50/70 dark:bg-blue-950/30 border-blue-200/70 dark:border-blue-900/60 text-xs sm:text-sm text-blue-900 dark:text-blue-200 leading-relaxed flex gap-3">
             <i data-lucide="smartphone" class="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5"></i>
             <div>
               <strong>إزاي تخليه عندك كأنه أبلكيشن حقيقي على الموبايل واللاب؟</strong>
@@ -1121,6 +1268,9 @@
       </button>
       <button data-tab="calculator" type="button" class="more-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm">
         <i data-lucide="calculator" class="w-5 h-5 text-purple-500"></i> حاسبة التخطيط المالي
+      </button>
+      <button id="mobileOpenOrderBtn" type="button" class="w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm">
+        <i data-lucide="list-ordered" class="w-5 h-5 text-brand-500"></i> ترتيب الصفحات
       </button>
       <button data-tab="settings" type="button" class="more-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm">
         <i data-lucide="settings" class="w-5 h-5 text-slate-500"></i> الإعدادات والنسخ الاحتياطي
@@ -1537,6 +1687,12 @@
           <label for="debtDueInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">موعد الاستحقاق (اختياري)</label>
           <input id="debtDueInput" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-num" />
         </div>
+        <div id="debtFromSalaryWrap" class="rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 px-3.5 py-2.5">
+          <label class="flex items-center gap-2.5 text-xs font-bold text-amber-900 dark:text-amber-200 cursor-pointer">
+            <input id="debtFromSalaryInput" type="checkbox" class="accent-amber-600 w-4 h-4 shrink-0" />
+            <span>دين من الراتب (هيتخصم من مرتب الشهر الجاي)</span>
+          </label>
+        </div>
         <div>
           <label for="debtNoteInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">ملاحظة</label>
           <input id="debtNoteInput" type="text" placeholder="تفاصيل إضافية..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
@@ -1613,6 +1769,43 @@
       </form>
     </div>
   </div>
+
+  <!-- MODAL: Strong Clear All Data Confirmation (Edit 8) -->
+  <div id="clearAllModal" class="fixed inset-0 z-[85] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs" data-close="clearAllModal"></div>
+    <div class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-rose-200 dark:border-rose-900 p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-octagon" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-rose-700 dark:text-rose-400">مسح جميع البيانات نهائياً</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">الخطوة دي لا يمكن التراجع عنها بعد التنفيذ</p>
+        </div>
+      </div>
+
+      <div id="clearAllCountsBox" class="grid grid-cols-2 gap-2 text-xs bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700"></div>
+
+      <div id="clearAllBackupWarn" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-3 text-xs text-amber-900 dark:text-amber-200 flex items-center justify-between gap-2">
+        <span>مفيش نسخة احتياطية حديثة! الأفضل تصدّر نسخة الأول.</span>
+        <button id="clearAllExportFirstBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shrink-0">تصدير نسخة</button>
+      </div>
+
+      <div>
+        <label for="clearAllWordInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">اكتب كلمة <span class="text-rose-600">امسح</span> لتفعيل زر المسح:</label>
+        <input id="clearAllWordInput" type="text" placeholder="امسح" autocomplete="off"
+          class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-rose-500" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" data-close="clearAllModal" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold text-sm">إلغاء</button>
+        <button id="clearAllConfirmBtn" type="button" disabled class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm transition">مسح نهائي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Undo Bar Container (Edit 7) -->
+  <div id="undoBarContainer" class="fixed bottom-20 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-[92] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- MODAL: Generic Confirm -->
   <div id="confirmModal" class="fixed inset-0 z-[80] hidden flex items-center justify-center p-4">
@@ -1882,6 +2075,90 @@
     let calViewYear = new Date().getFullYear();
     let calViewMonth = new Date().getMonth();
     let calSelectedDate = new Date().toISOString().slice(0, 10);
+    let quickExpCategory = 'food';
+    const ALL_PAGE_META = {
+      dashboard: { label: 'الرئيسية', short: 'الرئيسية', icon: 'layout-dashboard', color: 'text-brand-600' },
+      transactions: { label: 'المصاريف والمدخلات', short: 'السجل', icon: 'arrow-left-right', color: 'text-slate-600' },
+      budgets: { label: 'الميزانية الشهرية', short: 'الميزانية', icon: 'pie-chart', color: 'text-amber-600' },
+      accounts: { label: 'الحسابات والمحافظ', short: 'الحسابات', icon: 'credit-card', color: 'text-emerald-600' },
+      debts: { label: 'الالتزامات والدخل والديون', short: 'الديون', icon: 'hand-coins', color: 'text-rose-600' },
+      calendar: { label: 'التقويم المالي', short: 'التقويم', icon: 'calendar-days', color: 'text-blue-600' },
+      plans: { label: 'الأهداف والمشتريات', short: 'المشتريات', icon: 'target', color: 'text-purple-600' },
+      calculator: { label: 'حاسبة التخطيط', short: 'الحاسبة', icon: 'calculator', color: 'text-indigo-600' },
+      settings: { label: 'الإعدادات والنسخ', short: 'الإعدادات', icon: 'settings', color: 'text-slate-500' },
+    };
+    const UNARCHIVABLE_PAGES = new Set(['dashboard', 'settings']);
+    const pendingUndos = new Map();
+
+    function getNextMonthSalaryAdvanceDeduction() {
+      return state.debts
+        .filter(d => d.type === 'owe' && !!d.fromSalary)
+        .reduce((sum, d) => sum + Math.max(0, Number(d.total || 0) - Number(d.paid || 0)), 0);
+    }
+
+    function formatArabicDate(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return '';
+      return `${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function isBackupStale() {
+      if (!state.lastExportAt) return true;
+      const diff = Date.now() - new Date(state.lastExportAt).getTime();
+      return isNaN(diff) || diff >= 30 * 86400000;
+    }
+
+    function isBackupBannerDismissedRecently() {
+      if (!state.backupReminderDismissedAt) return false;
+      const diff = Date.now() - new Date(state.backupReminderDismissedAt).getTime();
+      return !isNaN(diff) && diff < 7 * 86400000;
+    }
+
+    // Undo system (Edit 7): waits 10s before permanently committing deletion to state/storage
+    function queueUndoDelete(label, arrayGetter, itemId, afterRestore = null) {
+      const arr = arrayGetter();
+      if (!Array.isArray(arr)) return;
+      const idx = arr.findIndex(x => (x.id || x.key) === itemId);
+      if (idx === -1) return;
+      const itemCopy = JSON.parse(JSON.stringify(arr[idx]));
+      const token = uid('undo');
+      const snapshotArr = arr;
+
+      // Remove temporarily from in-memory view only (do NOT call saveState until timer expires!)
+      arr.splice(idx, 1);
+      renderAll();
+
+      const container = document.getElementById('undoBarContainer');
+      const bar = document.createElement('div');
+      bar.className = 'pointer-events-auto bg-slate-900 dark:bg-slate-800 text-white rounded-2xl px-4 py-3 shadow-2xl border border-slate-700 flex items-center justify-between gap-3 text-xs sm:text-sm';
+      bar.innerHTML = `
+        <span class="truncate">تم حذف ${escapeHtml(label)}</span>
+        <button type="button" class="undo-action-btn px-3 py-1.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold shrink-0 transition">تراجع</button>
+      `;
+      container.appendChild(bar);
+
+      const timer = setTimeout(() => {
+        pendingUndos.delete(token);
+        bar.remove();
+        saveState();
+      }, 10000);
+
+      pendingUndos.set(token, { timer, bar });
+
+      bar.querySelector('.undo-action-btn').addEventListener('click', () => {
+        const entry = pendingUndos.get(token);
+        if (!entry) return;
+        clearTimeout(entry.timer);
+        pendingUndos.delete(token);
+        entry.bar.remove();
+        const insertIdx = Math.min(idx, snapshotArr.length);
+        snapshotArr.splice(insertIdx, 0, itemCopy);
+        if (typeof afterRestore === 'function') afterRestore(itemCopy);
+        renderAll();
+        showToast('تم التراجع واسترجاع العنصر بنجاح');
+      });
+    }
 
     function ensureStateShape() {
       if (!Array.isArray(state.accounts) || state.accounts.length === 0) {
@@ -1899,7 +2176,21 @@
         state.expenseCategories = EXPENSE_CATEGORIES.map(c => ({ ...c }));
       }
       if (!Array.isArray(state.fixedIncomes)) state.fixedIncomes = [];
-      if (!Array.isArray(state.navOrder)) state.navOrder = [];
+      if (!Array.isArray(state.navOrder) || state.navOrder.length === 0) {
+        state.navOrder = ['dashboard', 'transactions', 'budgets', 'accounts', 'debts', 'calendar', 'plans', 'calculator', 'settings'];
+      } else {
+        // Ensure all known pages are present without losing custom order
+        ['dashboard', 'transactions', 'budgets', 'accounts', 'debts', 'calendar', 'plans', 'calculator', 'settings'].forEach(t => {
+          if (!state.navOrder.includes(t)) state.navOrder.push(t);
+        });
+      }
+      if (!Array.isArray(state.archivedPages)) state.archivedPages = [];
+      if (typeof state.sidebarCollapsed !== 'boolean') state.sidebarCollapsed = false;
+      if (typeof state.lastExportAt !== 'string') state.lastExportAt = '';
+      if (typeof state.backupReminderDismissedAt !== 'string') state.backupReminderDismissedAt = '';
+      state.debts.forEach(d => {
+        if (typeof d.fromSalary !== 'boolean') d.fromSalary = false;
+      });
       rebuildCatMap();
     }
 
@@ -2280,13 +2571,191 @@
       }
     }
 
+    function applySidebarCollapsed() {
+      const sb = document.getElementById('desktopSidebar');
+      const mc = document.getElementById('mainContentArea');
+      if (!sb || !mc) return;
+      const collapsed = !!state.sidebarCollapsed;
+      sb.classList.toggle('sidebar-collapsed', collapsed);
+      mc.classList.toggle('sidebar-collapsed', collapsed);
+      const btn = document.getElementById('sidebarCollapseBtn');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="${collapsed ? 'panel-right-open' : 'panel-right-close'}" class="w-4 h-4"></i>`;
+      }
+    }
+
     function applyNavOrder() {
       const nav = document.getElementById('desktopNav');
-      if (!nav || !Array.isArray(state.navOrder) || state.navOrder.length === 0) return;
-      state.navOrder.forEach(tab => {
-        const btn = nav.querySelector(`.nav-btn[data-tab="${tab}"]`);
-        if (btn) nav.appendChild(btn);
+      if (!nav) return;
+      const archived = new Set(state.archivedPages || []);
+      const order = Array.isArray(state.navOrder) ? state.navOrder : Object.keys(ALL_PAGE_META);
+      const visibleOrder = order.filter(t => ALL_PAGE_META[t] && !archived.has(t));
+
+      // Rebuild desktop sidebar rows cleanly with archive button & tooltip
+      nav.innerHTML = visibleOrder.map(tab => {
+        const meta = ALL_PAGE_META[tab];
+        const isActive = activeTab === tab;
+        const canArchive = !UNARCHIVABLE_PAGES.has(tab);
+        const btnCls = isActive
+          ? 'nav-btn cursor-grab active:cursor-grabbing flex-1 min-w-0 flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-400'
+          : 'nav-btn cursor-grab active:cursor-grabbing flex-1 min-w-0 flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800';
+        return `
+          <div class="nav-btn-row flex items-center gap-1 group">
+            <button data-tab="${tab}" draggable="true" type="button" title="${escapeHtml(meta.label)}" class="${btnCls}">
+              <i data-lucide="${meta.icon}" class="w-5 h-5 shrink-0"></i>
+              <span class="sidebar-label truncate">${escapeHtml(meta.label)}</span>
+            </button>
+            ${canArchive ? `<button data-archive-tab="${tab}" type="button" title="أرشفة الصفحة" class="nav-archive-btn opacity-0 group-hover:opacity-100 focus:opacity-100 w-7 h-7 shrink-0 rounded-lg hover:bg-amber-100 dark:hover:bg-amber-950/50 text-slate-400 hover:text-amber-600 flex items-center justify-center transition"><i data-lucide="archive" class="w-3.5 h-3.5"></i></button>` : ''}
+          </div>`;
+      }).join('');
+
+      nav.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
+      nav.querySelectorAll('[data-archive-tab]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          archivePage(btn.dataset.archiveTab);
+        });
+      });
+
+      // Rebuild Mobile Bottom Bar (first 4 non-archived pages + "المزيد" always last)
+      const mobNav = document.querySelector('#mobileNav .grid');
+      if (mobNav) {
+        const first4 = visibleOrder.slice(0, 4);
+        const rest = visibleOrder.slice(4);
+        const activeInMore = rest.includes(activeTab);
+        mobNav.innerHTML = first4.map(tab => {
+          const meta = ALL_PAGE_META[tab];
+          const isActive = activeTab === tab;
+          return `
+            <button data-tab="${tab}" type="button" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] ${isActive ? 'font-bold text-brand-600 dark:text-brand-400' : 'font-semibold text-slate-500 dark:text-slate-400'}">
+              <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
+              <span class="truncate max-w-[68px]">${escapeHtml(meta.short)}</span>
+            </button>`;
+        }).join('') + `
+          <button data-tab="more" id="mobileMoreBtn" type="button" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] ${activeInMore ? 'font-bold text-brand-600 dark:text-brand-400' : 'font-semibold text-slate-500 dark:text-slate-400'}">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+            <span>المزيد</span>
+          </button>`;
+        mobNav.querySelectorAll('.mob-nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.tab === 'more') openModal('mobileMoreModal');
+            else switchTab(btn.dataset.tab);
+          });
+        });
+
+        // Rebuild Mobile More Modal with remaining non-archived pages + "ترتيب الصفحات"
+        const moreModalInner = document.querySelector('#mobileMoreModal .absolute.bottom-0');
+        if (moreModalInner) {
+          moreModalInner.innerHTML = `
+            <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mb-3"></div>
+            ${rest.map(tab => {
+              const meta = ALL_PAGE_META[tab];
+              return `<button data-tab="${tab}" type="button" class="more-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm">
+                <i data-lucide="${meta.icon}" class="w-5 h-5 ${meta.color}"></i> ${escapeHtml(meta.label)}
+              </button>`;
+            }).join('')}
+            <button id="mobileOpenOrderBtn" type="button" class="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-brand-50/70 dark:bg-brand-950/40 hover:bg-brand-100 text-brand-700 dark:text-brand-300 font-bold text-sm">
+              <i data-lucide="list-ordered" class="w-5 h-5"></i> ترتيب الصفحات
+            </button>`;
+          moreModalInner.querySelectorAll('.more-link').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+          });
+          const ordBtn = moreModalInner.querySelector('#mobileOpenOrderBtn');
+          if (ordBtn) {
+            ordBtn.addEventListener('click', () => {
+              closeModal('mobileMoreModal');
+              switchTab('settings');
+              setTimeout(() => document.getElementById('navOrderSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+            });
+          }
+        }
+      }
+      applySidebarCollapsed();
+    }
+
+    function archivePage(tab) {
+      if (UNARCHIVABLE_PAGES.has(tab)) return;
+      if (!Array.isArray(state.archivedPages)) state.archivedPages = [];
+      if (!state.archivedPages.includes(tab)) state.archivedPages.push(tab);
+      saveState();
+      if (activeTab === tab) activeTab = 'dashboard';
+      switchTab(activeTab);
+      showToast(`تم أرشفة "${ALL_PAGE_META[tab]?.label || tab}" — تقدر تسترجعها من الإعدادات`);
+    }
+
+    function restorePage(tab) {
+      state.archivedPages = (state.archivedPages || []).filter(t => t !== tab);
+      saveState();
+      renderAll();
+      showToast(`تم استرجاع "${ALL_PAGE_META[tab]?.label || tab}" في مكانها`);
+    }
+
+    function renderSettingsOrderAndArchive() {
+      const ordList = document.getElementById('navOrderList');
+      const archList = document.getElementById('archivedPagesList');
+      const archived = new Set(state.archivedPages || []);
+
+      if (ordList) {
+        const visible = (state.navOrder || []).filter(t => ALL_PAGE_META[t] && !archived.has(t));
+        ordList.innerHTML = visible.map((tab, i) => {
+          const meta = ALL_PAGE_META[tab];
+          return `
+            <div data-order-tab="${tab}" class="nav-order-row flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <button type="button" data-drag-handle="true" title="اسحب للترتيب" class="touch-handle w-9 h-9 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 flex items-center justify-center cursor-grab active:cursor-grabbing shrink-0">
+                  <i data-lucide="grip-vertical" class="w-4 h-4"></i>
+                </button>
+                <i data-lucide="${meta.icon}" class="w-4 h-4 ${meta.color} shrink-0"></i>
+                <span class="text-sm font-semibold truncate">${escapeHtml(meta.label)}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-move-up="${tab}" ${i === 0 ? 'disabled' : ''} title="فوق" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 disabled:opacity-30 flex items-center justify-center">
+                  <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-move-down="${tab}" ${i === visible.length - 1 ? 'disabled' : ''} title="تحت" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 disabled:opacity-30 flex items-center justify-center">
+                  <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      if (archList) {
+        const list = (state.archivedPages || []).filter(t => ALL_PAGE_META[t]);
+        if (list.length === 0) {
+          archList.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">مفيش صفحات مؤرشفة حالياً</div>`;
+        } else {
+          archList.innerHTML = list.map(tab => {
+            const meta = ALL_PAGE_META[tab];
+            return `
+              <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/50">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="${meta.icon}" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                  <span class="text-sm font-semibold truncate">${escapeHtml(meta.label)}</span>
+                </div>
+                <button type="button" data-restore-tab="${tab}" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0">استرجاع</button>
+              </div>`;
+          }).join('');
+        }
+      }
+    }
+
+    function movePageOrder(tab, dir) {
+      const archived = new Set(state.archivedPages || []);
+      const visible = state.navOrder.filter(t => !archived.has(t));
+      const idx = visible.indexOf(tab);
+      const swapIdx = idx + dir;
+      if (idx === -1 || swapIdx < 0 || swapIdx >= visible.length) return;
+      const otherTab = visible[swapIdx];
+      const fullA = state.navOrder.indexOf(tab);
+      const fullB = state.navOrder.indexOf(otherTab);
+      if (fullA > -1 && fullB > -1) {
+        [state.navOrder[fullA], state.navOrder[fullB]] = [state.navOrder[fullB], state.navOrder[fullA]];
+        saveState();
+        renderAll();
+      }
     }
 
     function applyTheme() {
@@ -2328,6 +2797,7 @@
 
       document.getElementById('pageTitle').textContent = PAGE_TITLES[tab] || 'مَالي';
 
+      applyNavOrder();
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = btn.dataset.tab === tab;
         btn.className = isActive
@@ -2359,7 +2829,17 @@
       document.getElementById('currencySelect').value = state.currency;
 
       ensureStateShape();
+      applyNavOrder();
+      const backupBanner = document.getElementById('backupReminderBanner');
+      if (backupBanner) {
+        backupBanner.classList.toggle('hidden', !(isBackupStale() && !isBackupBannerDismissedRecently()));
+      }
+      const lastExpEl = document.getElementById('lastExportLabel');
+      if (lastExpEl) {
+        lastExpEl.textContent = state.lastExportAt ? `آخر نسخة: ${formatArabicDate(state.lastExportAt)}` : 'لسه ما صدّرت نسخة';
+      }
       renderPinSettings();
+      renderSettingsOrderAndArchive();
       renderDashboard();
       renderTransactionsView();
       renderBudgetsView();
@@ -2404,6 +2884,35 @@
       document.getElementById('kpiMonthSavings').textContent = fmtMoney(mSavings);
       document.getElementById('kpiMonthSavings').className = `text-2xl font-extrabold tabular-nums ${mSavings >= 0 ? 'text-slate-900 dark:text-white' : 'text-rose-600 dark:text-rose-400'}`;
       document.getElementById('kpiSavingsRate').textContent = `نسبة الادخار: ${savingsRate}%`;
+
+      // Next Month Expected Salary (Edit 2) & Available Next Month (Edit 11)
+      const salaryAdvDeduction = getNextMonthSalaryAdvanceDeduction();
+      const fixedIncAllSum = state.fixedIncomes.reduce((sum, fi) => sum + Number(fi.amount || 0), 0);
+      const expectedNextSalary = fixedIncAllSum - salaryAdvDeduction;
+      const nextMonthStr = getOffsetMonthStr(1);
+      const unpaidBillsNextM = state.bills
+        .filter(b => b.lastPaidMonth !== nextMonthStr)
+        .reduce((sum, b) => sum + Number(b.amount || 0), 0);
+      const availableNextM = fixedIncAllSum - unpaidBillsNextM - salaryAdvDeduction;
+
+      const nsEl = document.getElementById('kpiNextSalary');
+      if (nsEl) {
+        nsEl.textContent = fmtMoney(expectedNextSalary);
+        nsEl.className = `text-2xl font-extrabold tabular-nums ${expectedNextSalary < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-teal-700 dark:text-teal-400'}`;
+      }
+      const nsSub = document.getElementById('kpiNextSalarySub');
+      if (nsSub) {
+        nsSub.textContent = salaryAdvDeduction > 0 ? `منها سلفة ${fmtMoney(salaryAdvDeduction)}` : 'مفيش سلفة متبقية';
+      }
+      const naEl = document.getElementById('kpiNextAvailable');
+      if (naEl) {
+        naEl.textContent = fmtMoney(availableNextM);
+        naEl.className = `tabular-nums ${availableNextM < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-brand-700 dark:text-brand-400'}`;
+      }
+      const naDet = document.getElementById('kpiNextAvailableDetail');
+      if (naDet) {
+        naDet.textContent = `الدخل ${fmtMoney(fixedIncAllSum)} − الالتزامات ${fmtMoney(unpaidBillsNextM)} − السلفة ${fmtMoney(salaryAdvDeduction)}`;
+      }
 
       // Grouped auto-summary: unpaid bills + pending scheduled expenses this month + debt totals
       const curM = selectedMonth === 'all' ? getCurrentMonthStr() : selectedMonth;
@@ -2685,7 +3194,7 @@
         const rem = limit - spent;
 
         return `
-          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 space-y-3">
+          <div class="app-card space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-2xl flex items-center justify-center" style="background:${cat.color}18; color:${cat.color}">
@@ -2734,7 +3243,7 @@
         const bal = getAccountBalance(acc.id);
         totalAll += bal;
         return `
-          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 flex flex-col justify-between gap-4">
+          <div class="app-card flex flex-col justify-between gap-4">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-12 h-12 rounded-2xl text-white font-extrabold text-xs flex flex-col items-center justify-center shrink-0 shadow-sm" style="background:${prov.color}">
@@ -2822,13 +3331,14 @@
         const pct = total > 0 ? Math.min(100, Math.round((paid / total) * 100)) : 0;
         const isOwe = d.type === 'owe';
         return `
-          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 flex flex-col justify-between gap-4">
+          <div class="app-card flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <span class="inline-block px-2 py-0.5 rounded-lg text-[10px] font-bold mb-1 ${isOwe ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400' : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400'}">
                     ${isOwe ? 'دين عليّا' : 'دين ليا'}
                   </span>
+                  ${d.fromSalary ? `<span class="inline-block px-2 py-0.5 rounded-lg text-[10px] font-bold mb-1 mr-1 bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">من الراتب</span>` : ''}
                   <h4 class="font-bold text-base">${escapeHtml(d.person)}</h4>
                   ${d.dueDate ? `<p class="text-[11px] text-slate-500 font-num">الاستحقاق: ${escapeHtml(d.dueDate)}</p>` : ''}
                 </div>
@@ -3068,6 +3578,10 @@
 
     function setDebtTypeUI(type) {
       currentDebtType = type;
+      const wrap = document.getElementById('debtFromSalaryWrap');
+      const chk = document.getElementById('debtFromSalaryInput');
+      if (wrap) wrap.classList.toggle('hidden', type !== 'owe');
+      if (chk && type !== 'owe') chk.checked = false;
       document.querySelectorAll('.debt-type-btn').forEach(btn => {
         const active = btn.dataset.debtType === type;
         btn.className = active
@@ -3130,7 +3644,7 @@
             monthlyHint = 'مبروك! حققت الهدف بالكامل 🎉';
           }
           return `
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="app-card flex flex-col justify-between gap-4">
               <div class="space-y-3">
                 <div class="flex items-start justify-between gap-2">
                   <div>
@@ -3176,7 +3690,7 @@
             </div>`;
         } else {
           purchGrid.innerHTML = state.purchases.map(pu => `
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 flex flex-col justify-between gap-3 ${pu.bought ? 'opacity-70' : ''}">
+            <div class="app-card flex flex-col justify-between gap-3 ${pu.bought ? 'opacity-70' : ''}">
               <div class="space-y-2">
                 <div class="flex items-start justify-between gap-2">
                   <div>
@@ -3478,7 +3992,7 @@
 
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
-          ['txModal', 'goalModal', 'depositModal', 'billModal', 'budgetModal', 'accountModal', 'transferModal', 'debtModal', 'debtPayModal', 'scheduledModal', 'purchaseModal', 'fixedIncModal', 'confirmModal', 'mobileMoreModal'].forEach(closeModal);
+          ['txModal', 'goalModal', 'depositModal', 'billModal', 'budgetModal', 'accountModal', 'transferModal', 'debtModal', 'debtPayModal', 'scheduledModal', 'purchaseModal', 'fixedIncModal', 'clearAllModal', 'confirmModal', 'mobileMoreModal'].forEach(closeModal);
         }
       });
 
@@ -3604,13 +4118,7 @@
           if (tx) openTxModal(tx.type, tx);
         }
         if (delBtn) {
-          const txId = delBtn.dataset.delTx;
-          askConfirm('حذف المعاملة؟', 'هل أنت متأكد من حذف هذه العملية نهائياً؟', () => {
-            state.transactions = state.transactions.filter(t => t.id !== txId);
-            saveState();
-            renderAll();
-            showToast('تم حذف المعاملة');
-          });
+          queueUndoDelete('المعاملة', () => state.transactions, delBtn.dataset.delTx);
         }
       });
 
@@ -3646,13 +4154,10 @@
             showToast('لازم يكون فيه بند ميزانية واحد على الأقل', 'error');
             return;
           }
-          askConfirm('حذف بند الميزانية؟', 'سيتم حذف البند من الميزانية الشهرية (لن تُحذف المعاملات القديمة).', () => {
-            state.expenseCategories = cats.filter(c => c.key !== key);
-            delete state.budgets[key];
+          const savedLimit = state.budgets[key];
+          queueUndoDelete('بند الميزانية', () => state.expenseCategories, key, () => {
+            if (typeof savedLimit !== 'undefined') state.budgets[key] = savedLimit;
             rebuildCatMap();
-            saveState();
-            renderAll();
-            showToast('تم حذف البند من الميزانية');
           });
         }
       });
@@ -3760,12 +4265,7 @@
         }
         if (delB) {
           const pid = delB.dataset.delPurch;
-          askConfirm('حذف من المشتريات؟', 'هل تريد حذف هذا العنصر من قائمة المشتريات؟', () => {
-            state.purchases = state.purchases.filter(x => x.id !== pid);
-            saveState();
-            renderAll();
-            showToast('تم الحذف من المشتريات');
-          });
+          queueUndoDelete('عنصر المشتريات', () => state.purchases, pid);
         }
       });
 
@@ -3828,12 +4328,7 @@
         }
         if (delBtn) {
           const gid = delBtn.dataset.delGoal;
-          askConfirm('حذف الهدف؟', 'سيتم حذف هذا الهدف المالي من خطتك.', () => {
-            state.goals = state.goals.filter(x => x.id !== gid);
-            saveState();
-            renderAll();
-            showToast('تم حذف الهدف');
-          });
+          queueUndoDelete('الهدف', () => state.goals, gid);
         }
       });
 
@@ -3895,12 +4390,7 @@
         }
         if (delBtn) {
           const bid = delBtn.dataset.delBill;
-          askConfirm('حذف الالتزام؟', 'هل تريد حذف هذا الالتزام الشهري؟', () => {
-            state.bills = state.bills.filter(x => x.id !== bid);
-            saveState();
-            renderAll();
-            showToast('تم حذف الالتزام');
-          });
+          queueUndoDelete('الالتزام', () => state.bills, bid);
         }
       });
 
@@ -3960,11 +4450,16 @@
       });
 
       // Settings: Export/Import
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      function runJsonExport() {
+        state.lastExportAt = new Date().toISOString();
+        state.backupReminderDismissedAt = '';
+        saveState();
         const json = JSON.stringify(state, null, 2);
         triggerDownload(json, `maali-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+        renderAll();
         showToast('تم تحميل النسخة الاحتياطية (JSON)');
-      });
+      }
+      document.getElementById('exportJsonBtn').addEventListener('click', runJsonExport);
 
       document.getElementById('exportCsvBtn').addEventListener('click', () => {
         const header = ['التاريخ', 'النوع', 'المبلغ', 'الفئة', 'الطريقة', 'الوصف'].join(',');
@@ -4015,12 +4510,30 @@
       });
 
       document.getElementById('clearAllDataBtn').addEventListener('click', () => {
-        askConfirm('مسح جميع البيانات نهائياً؟', 'يفضل تصدير نسخة احتياطية قبل المسح لأن الخطوة دي لا يمكن التراجع عنها.', () => {
-          state = createEmptyState({ currency: state.currency, theme: state.theme, pin: state.pin });
-          saveState();
-          renderAll();
-          showToast('تم مسح جميع البيانات');
-        });
+        const box = document.getElementById('clearAllCountsBox');
+        box.innerHTML = `
+          <div class="flex justify-between"><span>المعاملات:</span><strong class="font-num">${state.transactions.length}</strong></div>
+          <div class="flex justify-between"><span>الديون:</span><strong class="font-num">${state.debts.length}</strong></div>
+          <div class="flex justify-between"><span>الأهداف:</span><strong class="font-num">${state.goals.length}</strong></div>
+          <div class="flex justify-between"><span>الالتزامات:</span><strong class="font-num">${state.bills.length}</strong></div>
+        `;
+        document.getElementById('clearAllBackupWarn').classList.toggle('hidden', !isBackupStale());
+        const inp = document.getElementById('clearAllWordInput');
+        inp.value = '';
+        document.getElementById('clearAllConfirmBtn').disabled = true;
+        openModal('clearAllModal');
+      });
+      document.getElementById('clearAllWordInput').addEventListener('input', e => {
+        document.getElementById('clearAllConfirmBtn').disabled = e.target.value.trim() !== 'امسح';
+      });
+      document.getElementById('clearAllExportFirstBtn').addEventListener('click', runJsonExport);
+      document.getElementById('clearAllConfirmBtn').addEventListener('click', () => {
+        if (document.getElementById('clearAllWordInput').value.trim() !== 'امسح') return;
+        state = createEmptyState({ currency: state.currency, theme: state.theme, pin: state.pin });
+        saveState();
+        closeModal('clearAllModal');
+        renderAll();
+        showToast('تم مسح جميع البيانات');
       });
 
       // Cloud Auth events
@@ -4164,12 +4677,7 @@
         const delB = e.target.closest('[data-del-tr]');
         if (!delB) return;
         const tid = delB.dataset.delTr;
-        askConfirm('حذف التحويل؟', 'سيتم عكس أثر التحويل على أرصدة الحسابين.', () => {
-          state.transfers = state.transfers.filter(x => x.id !== tid);
-          saveState();
-          renderAll();
-          showToast('تم حذف التحويل');
-        });
+        queueUndoDelete('التحويل', () => state.transfers, tid);
       });
 
       // Debts events
@@ -4191,6 +4699,7 @@
         document.getElementById('debtTotalInput').value = '';
         document.getElementById('debtPaidInput').value = '0';
         document.getElementById('debtDueInput').value = '';
+        if (document.getElementById('debtFromSalaryInput')) document.getElementById('debtFromSalaryInput').checked = false;
         document.getElementById('debtNoteInput').value = '';
         openModal('debtModal');
       });
@@ -4204,6 +4713,7 @@
           total: Number(document.getElementById('debtTotalInput').value) || 0,
           paid: Number(document.getElementById('debtPaidInput').value) || 0,
           dueDate: document.getElementById('debtDueInput').value || '',
+          fromSalary: currentDebtType === 'owe' ? !!document.getElementById('debtFromSalaryInput')?.checked : false,
           note: document.getElementById('debtNoteInput').value.trim(),
         };
         if (id) {
@@ -4243,17 +4753,13 @@
           document.getElementById('debtTotalInput').value = d.total;
           document.getElementById('debtPaidInput').value = d.paid;
           document.getElementById('debtDueInput').value = d.dueDate || '';
+          if (document.getElementById('debtFromSalaryInput')) document.getElementById('debtFromSalaryInput').checked = !!d.fromSalary;
           document.getElementById('debtNoteInput').value = d.note || '';
           openModal('debtModal');
         }
         if (delB) {
           const did = delB.dataset.delDebt;
-          askConfirm('حذف الدين؟', 'سيتم حذف هذا الدين من السجل.', () => {
-            state.debts = state.debts.filter(x => x.id !== did);
-            saveState();
-            renderAll();
-            showToast('تم حذف الدين');
-          });
+          queueUndoDelete('الدين', () => state.debts, did);
         }
       });
 
@@ -4363,12 +4869,7 @@
         }
         if (delB) {
           const sid = delB.dataset.delSched;
-          askConfirm('حذف الموعد؟', 'سيتم حذف هذا الموعد من التقويم.', () => {
-            state.scheduled = state.scheduled.filter(x => x.id !== sid);
-            saveState();
-            renderAll();
-            showToast('تم حذف الموعد');
-          });
+          queueUndoDelete('الموعد', () => state.scheduled, sid);
         }
       });
 
@@ -4416,12 +4917,7 @@
         }
         if (delBtn) {
           const fid = delBtn.dataset.delFixedinc;
-          askConfirm('حذف الدخل الثابت؟', 'هل تريد حذف مصدر الدخل الشهري الثابت؟', () => {
-            state.fixedIncomes = state.fixedIncomes.filter(x => x.id !== fid);
-            saveState();
-            renderAll();
-            showToast('تم حذف الدخل الثابت');
-          });
+          queueUndoDelete('الدخل الثابت', () => state.fixedIncomes, fid);
         }
       });
 
@@ -4550,6 +5046,131 @@
           renderAll();
           showToast(`تم نقل الموعد إلى ${newDate} تلقائياً`);
         }
+      });
+
+      // Sidebar Collapse Toggle (Edit 5)
+      document.getElementById('sidebarCollapseBtn').addEventListener('click', () => {
+        state.sidebarCollapsed = !state.sidebarCollapsed;
+        saveState();
+        applySidebarCollapsed();
+        refreshIcons();
+      });
+
+      // Backup Reminder Banner buttons (Edit 10)
+      document.getElementById('backupBannerExportBtn').addEventListener('click', runJsonExport);
+      document.getElementById('backupBannerDismissBtn').addEventListener('click', () => {
+        state.backupReminderDismissedAt = new Date().toISOString();
+        saveState();
+        renderAll();
+      });
+
+      // Quick Daily Expense (Edit 9)
+      document.getElementById('quickExpToggleBtn').addEventListener('click', () => {
+        document.getElementById('quickExpBar').classList.toggle('hidden');
+        document.getElementById('quickExpAmount').focus();
+      });
+      document.querySelectorAll('.qcat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quickExpCategory = btn.dataset.qcat;
+          document.querySelectorAll('.qcat-btn').forEach(b => {
+            const act = b.dataset.qcat === quickExpCategory;
+            b.className = act
+              ? 'qcat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white transition'
+              : 'qcat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition';
+          });
+        });
+      });
+      document.getElementById('quickExpSubmitBtn').addEventListener('click', () => {
+        const amt = Number(document.getElementById('quickExpAmount').value) || 0;
+        if (amt <= 0) { showToast('أدخل مبلغاً صحيحاً', 'error'); return; }
+        const cashId = getPrimaryCashId();
+        const cashAcc = state.accounts.find(a => a.id === cashId);
+        const catLabels = { food: 'أكل وشرب', transport: 'مواصلات', other_exp: 'مصاريف أخرى' };
+        const txId = uid('tx_quick');
+        state.transactions.unshift({
+          id: txId,
+          type: 'expense',
+          amount: amt,
+          category: quickExpCategory,
+          date: new Date().toISOString().slice(0, 10),
+          method: cashAcc ? cashAcc.name : 'كاش',
+          accountId: cashId,
+          recurrence: 'none',
+          note: catLabels[quickExpCategory] || 'مصروف سريع',
+        });
+        saveState();
+        document.getElementById('quickExpBar').classList.add('hidden');
+        renderAll();
+        // Show 10s Undo bar right after quick expense (Edit 9)
+        const container = document.getElementById('undoBarContainer');
+        const bar = document.createElement('div');
+        bar.className = 'pointer-events-auto bg-slate-900 dark:bg-slate-800 text-white rounded-2xl px-4 py-3 shadow-2xl border border-slate-700 flex items-center justify-between gap-3 text-xs sm:text-sm';
+        bar.innerHTML = `<span>تم تسجيل ${fmtMoney(amt)} (${catLabels[quickExpCategory]})</span><button type="button" class="px-3 py-1.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold shrink-0">تراجع</button>`;
+        container.appendChild(bar);
+        const t = setTimeout(() => bar.remove(), 10000);
+        bar.querySelector('button').addEventListener('click', () => {
+          clearTimeout(t);
+          bar.remove();
+          state.transactions = state.transactions.filter(x => x.id !== txId);
+          saveState();
+          renderAll();
+          showToast('تم التراجع عن المصروف السريع');
+        });
+      });
+
+      // Settings Page Order: Up/Down buttons + Pointer Events Touch/Mouse Drag (Edit 3)
+      const navOrdList = document.getElementById('navOrderList');
+      navOrdList.addEventListener('click', e => {
+        const upB = e.target.closest('[data-move-up]');
+        const dnB = e.target.closest('[data-move-down]');
+        if (upB) movePageOrder(upB.dataset.moveUp, -1);
+        if (dnB) movePageOrder(dnB.dataset.moveDown, 1);
+      });
+
+      let pDragRow = null;
+      let pDragTab = null;
+      navOrdList.addEventListener('pointerdown', e => {
+        const handle = e.target.closest('[data-drag-handle]');
+        if (!handle) return;
+        const row = handle.closest('.nav-order-row');
+        if (!row) return;
+        e.preventDefault();
+        pDragRow = row;
+        pDragTab = row.dataset.orderTab;
+        row.classList.add('dragging-row');
+        if (handle.setPointerCapture) handle.setPointerCapture(e.pointerId);
+      });
+      navOrdList.addEventListener('pointermove', e => {
+        if (!pDragRow) return;
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const targetRow = el && el.closest('.nav-order-row');
+        if (targetRow && targetRow !== pDragRow && navOrdList.contains(targetRow)) {
+          const rect = targetRow.getBoundingClientRect();
+          if (e.clientY < rect.top + rect.height / 2) {
+            targetRow.before(pDragRow);
+          } else {
+            targetRow.after(pDragRow);
+          }
+        }
+      });
+      const finishPointerDrag = () => {
+        if (!pDragRow) return;
+        pDragRow.classList.remove('dragging-row');
+        const newVisible = Array.from(navOrdList.querySelectorAll('.nav-order-row')).map(r => r.dataset.orderTab);
+        const archived = (state.archivedPages || []).filter(t => !newVisible.includes(t));
+        state.navOrder = [...newVisible, ...archived];
+        pDragRow = null;
+        pDragTab = null;
+        saveState();
+        renderAll();
+      };
+      navOrdList.addEventListener('pointerup', finishPointerDrag);
+      navOrdList.addEventListener('pointercancel', finishPointerDrag);
+
+      // Archived Pages Restore (Edit 6)
+      document.getElementById('archivedPagesList').addEventListener('click', e => {
+        const resB = e.target.closest('[data-restore-tab]');
+        if (resB) restorePage(resB.dataset.restoreTab);
       });
 
       // Confirm modal OK button
